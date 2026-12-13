@@ -1,0 +1,35 @@
+% ===============================================================
+% MÓDULO 4 | Criptoanálisis de bloque 3x3 con ventana deslizante
+% Responsable:
+% ===============================================================
+\subsection{Módulo 4: Criptoanálisis de bloque \texorpdfstring{$3\times 3$}{3x3} con ventana deslizante}
+
+\begin{consigna}
+\textbf{Escenario interceptado:} un protocolo legado cifra tramas utilizando el alfabeto
+inglés de 26 letras ($\Zn{26}$, con $A=0, B=1, \dots, Z=25$) y el cifrado de Hill de
+dimensión $3\times 3$. Un analista intercepta el criptograma que comienza con
+\texttt{"FQBIRRHYJLVH..."} y conoce por la especificación del protocolo que toda trama
+inicia con el encabezado fijo de 12 caracteres \texttt{"AUTHLOGINDAT"}.
+\end{consigna}
+
+% ---------------------------------------------------------------
+\subsubsection{4.1. Diagnóstico de singularidad}
+
+\begin{consigna}
+Demostrar analíticamente por qué los primeros 9 caracteres del encabezado
+(\texttt{"AUTHLOGIN"}, correspondientes a los bloques columna 1, 2 y 3) no permiten
+recuperar la matriz clave $K$ de manera única en $\Zn{26}$.
+\end{consigna}
+
+\pendiente
+
+% ---------------------------------------------------------------
+\subsubsection{4.2. Ataque por ventana deslizante}
+
+\begin{consigna}
+Desplazar la ventana de observación hacia los bloques columna 2, 3 y 4 (correspondientes
+a la subcadena \texttt{"HLOGINDAT"}), calcular la matriz inversa $P^{-1} \pmodulo{26}$ y
+despejar la matriz clave secreta $K \equiv C \cdot P^{-1} \pmodulo{26}$.
+\end{consigna}
+
+\pendiente

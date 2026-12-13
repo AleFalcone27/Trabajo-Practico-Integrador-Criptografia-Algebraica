@@ -1,0 +1,67 @@
+% ===============================================================
+% MÓDULO 2 | Resolución analítica controlada en Z_27
+% Responsable:
+% ===============================================================
+\subsection{Módulo 2: Resolución analítica controlada en \texorpdfstring{$\Zn{27}$}{Z27}}
+
+Se considera el alfabeto español estándar de 27 símbolos (Tabla~\ref{tab:alfabeto27})
+y la matriz clave asignada
+\[
+  K = \begin{pmatrix} 5 & 2 \\ 3 & 4 \end{pmatrix}.
+\]
+
+\begin{table}[h]
+  \centering
+  \caption{Tabla de equivalencias del alfabeto español en $\Zn{27}$.}
+  \label{tab:alfabeto27}
+  \setlength{\tabcolsep}{5pt}
+  \begin{tabular}{*{14}{c}}
+    \toprule
+    \textbf{A} & \textbf{B} & \textbf{C} & \textbf{D} & \textbf{E} & \textbf{F} & \textbf{G} &
+    \textbf{H} & \textbf{I} & \textbf{J} & \textbf{K} & \textbf{L} & \textbf{M} & \textbf{N} \\
+    0 & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 & 11 & 12 & 13 \\
+    \midrule
+    \textbf{Ñ} & \textbf{O} & \textbf{P} & \textbf{Q} & \textbf{R} & \textbf{S} & \textbf{T} &
+    \textbf{U} & \textbf{V} & \textbf{W} & \textbf{X} & \textbf{Y} & \textbf{Z} & \\
+    14 & 15 & 16 & 17 & 18 & 19 & 20 & 21 & 22 & 23 & 24 & 25 & 26 & \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+% ---------------------------------------------------------------
+\subsubsection{2.1. Cifrado manual por bloques}
+
+\begin{consigna}
+Cifrar analíticamente la palabra \texttt{"DATO"} agrupándola en dos vectores columna de
+dimensión $2\times 1$ en $\Zn{27}$, dejando asentadas todas las operaciones matriciales y
+reducciones modulares intermedias.
+\end{consigna}
+
+\pendiente
+
+% ---------------------------------------------------------------
+\subsubsection{2.2. Inversión modular y descifrado}
+
+\begin{consigna}
+Obtener explícitamente $K^{-1} \pmodulo{27}$ mediante la matriz adjunta y el inverso
+multiplicativo modular de su determinante. Verificar que
+$K \cdot K^{-1} \equiv I \pmodulo{27}$ y descifrar el criptograma obtenido para recuperar
+el texto plano original.
+\end{consigna}
+
+\pendiente
+
+% ---------------------------------------------------------------
+\subsubsection{2.3. Experimento de contraste con IA}
+
+\begin{consigna}
+Solicitar a un modelo de IA que resuelva el punto 2.1 sin indicarle explícitamente que el
+alfabeto incluye la letra Ñ. Documentar en la Bitácora de Auditoría Crítica qué alfabeto
+asumió el modelo, qué resultado arrojó y por qué dicho resultado resulta matemáticamente
+indescifrable.
+\end{consigna}
+
+El análisis completo de este experimento se documenta en la Sección~\ref{sec:bitacora},
+Hallazgo~1.
+
+\pendiente[Resumen breve del resultado]

@@ -1,0 +1,104 @@
+% ===============================================================
+% MÓDULO 3 | Auditoría de herramientas y casos de prueba extremos
+% Responsable:
+% Capturas de evidencia: guardarlas en informe/figuras/
+% ===============================================================
+\subsection{Módulo 3: Auditoría de herramientas y casos de prueba extremos}
+
+\begin{consigna}
+Obtener una herramienta de cifrado/descifrado de Hill $2\times 2$ (solicitando a la IA un
+script ejecutable en línea, como Google Colab, o construyendo una planilla de cálculo en
+Excel / Google Sheets con funciones matriciales y \texttt{RESIDUO}) y someterla a una
+batería de auditoría matemática. Se evalúa la validez matemática de los resultados frente
+a los cuatro escenarios de prueba siguientes.
+\end{consigna}
+
+\paragraph{Herramienta auditada.}
+\pendiente[Describir la herramienta: planilla en planillas/ o script de Colab (con enlace), y cómo se obtuvo]
+
+% ---------------------------------------------------------------
+\subsubsection{Tabla comparativa de resultados}
+
+\begin{table}[h]
+  \centering
+  \caption{Resumen de los casos de prueba extremos.}
+  \label{tab:casos-prueba}
+  \small
+  \renewcommand{\arraystretch}{1.3}
+  \begin{tabularx}{\textwidth}{@{}c
+      >{\raggedright\arraybackslash}p{3.4cm}
+      >{\raggedright\arraybackslash}X
+      >{\raggedright\arraybackslash}X
+      >{\raggedright\arraybackslash}X@{}}
+    \toprule
+    \textbf{Caso} & \textbf{Entrada} & \textbf{Resultado de la herramienta} &
+    \textbf{Resultado verificado a mano} & \textbf{Justificación algebraica} \\
+    \midrule
+    A & $K=\begin{psmallmatrix}5&2\\3&4\end{psmallmatrix}$ con $n=27$ y $n=26$
+      & \pendiente[] & \pendiente[] & \pendiente[] \\
+    B & $S=\begin{psmallmatrix}6&9\\4&6\end{psmallmatrix}$ en $\Zn{27}$;
+        $P_a=(0,0)^{\mathsf T}$, $P_b=(3,25)^{\mathsf T}$
+      & \pendiente[] & \pendiente[] & \pendiente[] \\
+    C & $N=\begin{psmallmatrix}2&5\\3&4\end{psmallmatrix}$ en $\Zn{27}$ ($\det = -7$)
+      & \pendiente[] & \pendiente[] & \pendiente[] \\
+    D & Matriz $3\times 3$ invertida con aritmética decimal antes de reducir mód 27
+      & \pendiente[] & \pendiente[] & \pendiente[] \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+% ---------------------------------------------------------------
+\subsubsection{3.1. Caso A: sensibilidad al módulo (\texorpdfstring{$\Zn{27}$ vs.\ $\Zn{26}$}{Z27 vs. Z26})}
+
+\begin{consigna}
+Ingresar la matriz $K=\begin{psmallmatrix}5&2\\3&4\end{psmallmatrix}$ primero configurando
+módulo 27 y luego cambiando a módulo 26. Documentar cómo reacciona la herramienta en cada
+caso y justificar teóricamente mediante el máximo común divisor por qué una misma matriz
+es clave válida en un anillo y no invertible en el otro.
+\end{consigna}
+
+\pendiente
+
+% Evidencia:
+% \begin{figure}[h]
+%   \centering
+%   \includegraphics[width=0.8\textwidth]{caso-a-mod27.png}
+%   \caption{Caso A: herramienta configurada con módulo 27.}
+% \end{figure}
+
+% ---------------------------------------------------------------
+\subsubsection{3.2. Caso B: matriz singular y pérdida de inyectividad}
+
+\begin{consigna}
+Probar la herramienta en $\Zn{27}$ con la matriz
+$S=\begin{psmallmatrix}6&9\\4&6\end{psmallmatrix}$ cifrando dos bloques distintos:
+$P_a=(0,0)^{\mathsf T}$ y $P_b=(3,25)^{\mathsf T}$. Mostrar la colisión obtenida en el texto
+cifrado y explicar algebraicamente por qué ninguna función de descifrado puede recuperar
+el mensaje original.
+\end{consigna}
+
+\pendiente
+
+% ---------------------------------------------------------------
+\subsubsection{3.3. Caso C: determinante negativo y normalización de residuos}
+
+\begin{consigna}
+Evaluar la herramienta en $\Zn{27}$ con la matriz
+$N=\begin{psmallmatrix}2&5\\3&4\end{psmallmatrix}$ (cuyo determinante entero es $-7$).
+Verificar manualmente el valor de $N^{-1} \pmodulo{27}$ y comprobar si la IA o la planilla
+manejan correctamente los residuos negativos o introducen errores de signo.
+\end{consigna}
+
+\pendiente
+
+% ---------------------------------------------------------------
+\subsubsection{3.4. Caso D: trampa de aritmética decimal vs.\ entera exacta}
+
+\begin{consigna}
+Pedirle a la IA que invierta una matriz $3\times 3$ utilizando funciones decimales estándar
+(como \texttt{MINVERSA} en Excel o \texttt{numpy.linalg.inv} en Python) antes de aplicar
+módulo 27. Explicar por qué los errores de redondeo decimal rompen la congruencia
+$K \cdot K^{-1} \equiv I \pmodulo{27}$ y por qué debe emplearse la matriz adjunta entera.
+\end{consigna}
+
+\pendiente

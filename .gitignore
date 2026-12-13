@@ -1,0 +1,23 @@
+# --- LaTeX: archivos auxiliares de compilación ---
+*.aux
+*.log
+*.out
+*.toc
+*.lof
+*.lot
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.synctex(busy)
+*.bbl
+*.blg
+*.xdv
+# PDF compilado localmente (la versión oficial se publica en Releases -> borrador)
+informe/main.pdf
+
+# --- macOS ---
+.DS_Store
+
+# --- Excel / LibreOffice: archivos de bloqueo temporales ---
+~$*
+.~lock.*#

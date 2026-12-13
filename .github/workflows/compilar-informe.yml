@@ -1,0 +1,56 @@
+name: Compilar informe
+
+# Compila informe/main.tex a PDF:
+#  - en cada Pull Request: el PDF queda como artifact "informe-pdf" para revisarlo antes de mergear
+#  - en cada push a main: además se publica en Releases -> "borrador" (link fijo para descargar)
+on:
+  push:
+    branches: [main]
+    paths: ["informe/**", ".github/workflows/compilar-informe.yml"]
+  pull_request:
+    paths: ["informe/**", ".github/workflows/compilar-informe.yml"]
+  workflow_dispatch:
+
+concurrency:
+  group: informe-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  # Nombre exigido por la consigna: Apellido1_Apellido2_TPFinal_Hill.pdf
+  PDF_NAME: Falcone_Apellido_TPFinal_Hill.pdf
+
+jobs:
+  compilar:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Compilar LaTeX
+        uses: xu-cheng/latex-action@v4
+        with:
+          working_directory: informe
+          root_file: main.tex
+
+      - name: Renombrar PDF
+        run: cp informe/main.pdf "$PDF_NAME"
+
+      - name: Subir PDF (artifact)
+        uses: actions/upload-artifact@v7
+        with:
+          name: informe-pdf
+          path: ${{ env.PDF_NAME }}
+
+      - name: Publicar borrador en Releases
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete borrador --repo "$GITHUB_REPOSITORY" --cleanup-tag --yes || true
+          gh release create borrador "$PDF_NAME" \
+            --repo "$GITHUB_REPOSITORY" \
+            --target "$GITHUB_SHA" \
+            --prerelease \
+            --title "Borrador del informe (última versión de main)" \
+            --notes "PDF compilado automáticamente desde el commit $GITHUB_SHA."

@@ -1,0 +1,30 @@
+% ===============================================================
+% ANEXO DE TRAZABILIDAD DE IA
+% 1. Exportar cada conversación a PDF y guardarla en informe/anexo-ia/
+%    con el nombre NN_AAAA-MM-DD_modelo_tema.pdf
+% 2. Agregar una fila a la tabla.
+% 3. Agregar una línea \includepdf al final (ver ejemplo).
+% ===============================================================
+\label{sec:anexo}
+
+Se incluye la exportación íntegra de todas las conversaciones mantenidas con modelos de IA
+durante la preparación del trabajo (prompts iniciales, repreguntas y correcciones).
+
+\begin{table}[h]
+  \centering
+  \caption{Registro de conversaciones con modelos de IA.}
+  \label{tab:conversaciones-ia}
+  \small
+  \renewcommand{\arraystretch}{1.3}
+  \begin{tabularx}{\textwidth}{@{}c l l X l@{}}
+    \toprule
+    \textbf{N.\textsuperscript{o}} & \textbf{Modelo} & \textbf{Fecha} & \textbf{Tema / módulo} &
+    \textbf{Archivo o enlace} \\
+    \midrule
+    1 & \pendiente[] & \pendiente[] & \pendiente[] & \pendiente[] \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+% --- Conversaciones exportadas (una línea por archivo) -----------
+% \includepdf[pages=-, scale=0.9, frame]{anexo-ia/01_2026-12-13_chatgpt_modulo2.pdf}

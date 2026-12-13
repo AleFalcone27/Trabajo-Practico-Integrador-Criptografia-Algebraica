@@ -1,0 +1,93 @@
+% ===============================================================
+% Preámbulo: paquetes, macros y entornos compartidos por todo el informe
+% ===============================================================
+
+% --- Idioma y tipografía -------------------------------------------
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[spanish,es-noshorthands,es-tabla,es-nodecimaldot]{babel}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+
+% --- Matemática ----------------------------------------------------
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+
+% --- Tablas, figuras, listas ---------------------------------------
+\usepackage{xcolor}
+\usepackage{graphicx}
+\graphicspath{{figuras/}}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage{pdfpages}            % para incluir los PDF de conversaciones con IA en el anexo
+\usepackage[skins,breakable]{tcolorbox}
+
+% --- Encabezado y pie ----------------------------------------------
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\Materia}
+\fancyhead[R]{\small TP Integrador: Cifrado de Hill}
+\fancyfoot[C]{\thepage}
+\setlength{\headheight}{14pt}
+
+\usepackage{hyperref}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!50!black,
+  urlcolor=blue!60!black,
+  pdftitle={TP Integrador - Criptografia Algebraica: Cifrado de Hill},
+}
+
+% --- Numeración ----------------------------------------------------
+% Sólo se numeran las 4 secciones del entregable (1. Desarrollo, 2. Casos de
+% prueba, 3. Bitácora, 4. Anexo). Los puntos de la consigna (1.1, 2.3, ...)
+% se escriben a mano en el título para que coincidan con el enunciado.
+\setcounter{secnumdepth}{1}
+\setcounter{tocdepth}{3}
+
+% --- Macros matemáticas --------------------------------------------
+\newcommand{\Z}{\mathbb{Z}}                       % \Z            -> Z
+\newcommand{\Zn}[1]{\mathbb{Z}_{#1}}              % \Zn{27}       -> Z_27
+\newcommand{\pmodulo}[1]{\;(\text{mód}\ #1)}      % \pmodulo{27}  -> (mód 27)
+\DeclareMathOperator{\mcd}{mcd}                   % \mcd(a, n)
+\DeclareMathOperator{\adj}{adj}                   % \adj(K)
+\DeclareMathOperator{\GL}{GL}                     % \GL_2(\Zn{26})
+
+% --- Marcador de trabajo pendiente ---------------------------------
+% \pendiente            -> [Desarrollo pendiente] en rojo
+% \pendiente[Apellido]  -> [Apellido] en rojo
+% Antes de entregar, buscar "\pendiente" en todo el proyecto: no debe quedar ninguno.
+\NewDocumentCommand{\pendiente}{O{Desarrollo pendiente}}{\textcolor{red!75!black}{\textbf{[#1]}}}
+
+% --- Teoremas ------------------------------------------------------
+\newtheorem{teorema}{Teorema}
+\newtheorem{lema}[teorema]{Lema}
+\newtheorem{corolario}[teorema]{Corolario}
+\theoremstyle{definition}
+\newtheorem{definicion}[teorema]{Definición}
+\newtheorem{ejemplo}[teorema]{Ejemplo}
+\theoremstyle{remark}
+\newtheorem*{observacion}{Observación}
+
+% --- Cajas ---------------------------------------------------------
+% Enunciado de la consigna
+\newtcolorbox{consigna}{
+  breakable, colback=blue!3!white, colframe=blue!45!black,
+  boxrule=0.4pt, arc=1pt, left=6pt, right=6pt, top=4pt, bottom=4pt,
+  fonttitle=\bfseries\small, fontupper=\small, title=Consigna
+}
+% Respuesta textual de una IA (Bitácora). Uso: \begin{respuestaIA}{ChatGPT, 13/12/2026}
+\newtcolorbox{respuestaIA}[1]{
+  breakable, colback=gray!6!white, colframe=gray!60!black,
+  boxrule=0.4pt, arc=1pt, left=6pt, right=6pt, top=4pt, bottom=4pt,
+  fonttitle=\bfseries\small, fontupper=\small,
+  title={Respuesta original de la IA (#1)}
+}
+% Corrección del grupo (Bitácora)
+\newtcolorbox{correccion}{
+  breakable, colback=green!4!white, colframe=green!40!black,
+  boxrule=0.4pt, arc=1pt, left=6pt, right=6pt, top=4pt, bottom=4pt,
+  fonttitle=\bfseries\small, title=Corrección fundamentada por el grupo
+}
