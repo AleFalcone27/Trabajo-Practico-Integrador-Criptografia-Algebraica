@@ -4,6 +4,8 @@ Registro de las conversaciones con Claude usadas durante la resolución del TP. 
 
 **El historial empieza con el repositorio ya armado.** Las conversaciones previas sobre la configuración del repositorio no se incluyen: estructura de carpetas, compilación del PDF, nombre del repo y el armado de este mismo registro. No tratan el contenido de la consigna y sólo agregarían ruido al historial del trabajo.
 
-Registros desde: **13/12/2026 15:33** (hora de Argentina).
+**La consigna está en el repositorio.** El enunciado completo en PDF está en [`consigna/TP_Final_Matematica_Discreta.pdf`](../consigna/TP_Final_Matematica_Discreta.pdf), para que los modelos de IA que trabajan sobre el repositorio tengan acceso al enunciado original.
 
-<!-- historial-ia-desde: 2026-12-13T18:33:04.851Z -->
+Registros desde: **13/12/2026 15:35** (hora de Argentina).
+
+<!-- historial-ia-desde: 2026-12-13T18:35:24.348Z -->
