@@ -1,6 +1,6 @@
-# TP Integrador · Matemática Discreta
+# Trabajo Práctico Integrador · Criptografía Algebraica
 
-**Criptografía Algebraica: Cifrado de Hill, Aritmética Modular y Auditoría Crítica de IA**
+**Matemática Discreta: Cifrado de Hill, Aritmética Modular y Auditoría Crítica de IA**
 
 Trabajo Práctico Integrador de Matemática Discreta (Licenciatura en Sistemas), instancia de evaluación final regular. Se entrega un informe en PDF y se defiende en forma oral.
 
@@ -11,7 +11,7 @@ Trabajo Práctico Integrador de Matemática Discreta (Licenciatura en Sistemas),
 | **Instructora** | Micaela Martínez |
 
 - **Consigna:** [`consigna/TP_Final_Matematica_Discreta.pdf`](consigna/TP_Final_Matematica_Discreta.pdf)
-- **Último PDF del informe:** [Releases → borrador](https://github.com/AleFalcone27/tp-discreta-hill/releases/tag/borrador) (se regenera solo con cada cambio en `main`)
+- **Último PDF del informe:** [Releases → borrador](https://github.com/AleFalcone27/Trabajo-Practico-Integrador-Criptografia-Algebraica/releases/tag/borrador) (se regenera solo con cada cambio en `main`)
 
 ## De qué se trata
 
@@ -34,7 +34,10 @@ El cifrado de Hill cifra bloques de letras multiplicándolos por una matriz clav
 │   │   └── 4-anexo.tex           Sección 4: Anexo de trazabilidad de IA
 │   ├── figuras/                  Capturas de evidencia (Módulo 3)
 │   └── anexo-ia/                 Conversaciones con IA exportadas a PDF
+├── historial-ia/                 Historial de los chats con Claude (se genera solo)
+├── herramientas/                 Script que arma el historial
 ├── planillas/                    Excel / Sheets (herramienta de Hill del Módulo 3)
+├── .claude/settings.json         Hook que actualiza el historial al final de cada respuesta
 └── .github/workflows/            Compilación automática del PDF
 ```
 
@@ -57,7 +60,7 @@ El informe sigue el orden que pide la consigna (punto 4): primero los módulos 1
 
 El informe se escribe en LaTeX, que maneja bien matrices y congruencias, y GitHub lo compila a PDF:
 
-- **Push a `main`** que toque `informe/`: se genera el PDF y se publica en [Releases → borrador](https://github.com/AleFalcone27/tp-discreta-hill/releases/tag/borrador).
+- **Push a `main`** que toque `informe/`: se genera el PDF y se publica en [Releases → borrador](https://github.com/AleFalcone27/Trabajo-Practico-Integrador-Criptografia-Algebraica/releases/tag/borrador).
 - **Pull Request**: también se compila. El PDF queda en la ejecución del check *Compilar informe* (pestaña *Actions* → la ejecución → *Artifacts* → `informe-pdf`), para revisarlo antes de mergear.
 - Si el check sale en rojo hay un error de LaTeX; el log de *Actions* muestra el archivo y la línea.
 
@@ -95,9 +98,20 @@ Cada módulo está en su propio archivo, así que trabajar en paralelo en módul
 
 Van en `planillas/`. Un `.xlsx` es binario y git no puede combinar dos versiones editadas en paralelo: hay que avisar antes de editar una planilla. Las capturas que van al informe se guardan en `informe/figuras/`.
 
+### Historial de los chats con Claude
+
+Las conversaciones con Claude (Claude Code o T3 Code abiertos en esta carpeta) quedan registradas solas en [`historial-ia/`](historial-ia/), un archivo Markdown por conversación. Cada intercambio tiene fecha, hora, modelo, prompt y respuesta.
+
+- Lo hace un hook de Claude Code (`.claude/settings.json`): al terminar cada respuesta corre `herramientas/historial_ia.py`, que lee la transcripción local de la sesión y agrega los intercambios nuevos. Sólo registra respuestas completas y no guarda el razonamiento interno ni las herramientas usadas, sólo lo que se ve en el chat.
+- Para actualizarlo a mano: `python3 herramientas/historial_ia.py` (o `--sesion <id>` para sumar una sesión nueva).
+- Se puede editar o borrar un registro a mano y no vuelve a aparecer. Lo único que no hay que tocar es la línea `<!-- historial-ia: ... -->` de cada archivo, que marca hasta dónde se exportó.
+- Los cambios del historial se suben con un commit, como cualquier otro archivo.
+
+Las conversaciones con otras IA (ChatGPT, Gemini, etc.) se exportan a PDF desde la propia plataforma y van a `informe/anexo-ia/`.
+
 ### Uso de IA (condición de aprobación)
 
-1. **Trazabilidad:** exportar cada conversación completa a PDF en `informe/anexo-ia/` (`NN_AAAA-MM-DD_modelo_tema.pdf`) y sumarla a la tabla del anexo. Ver [`informe/anexo-ia/README.md`](informe/anexo-ia/README.md).
+1. **Trazabilidad:** exportar cada conversación completa a PDF en `informe/anexo-ia/` (`NN_AAAA-MM-DD_modelo_tema.pdf`) y sumarla a la tabla del anexo. Ver [`informe/anexo-ia/README.md`](informe/anexo-ia/README.md). Los chats con Claude ya quedan en `historial-ia/`.
 2. **Bitácora:** cada error de la IA se anota apenas aparece, con la respuesta textual del modelo. Mínimo 2 hallazgos.
 3. **Dominio:** no entra nada al informe que no podamos resolver en el pizarrón.
 
