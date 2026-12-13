@@ -76,7 +76,7 @@ Con VS Code, la extensión *LaTeX Workshop* compila al guardar y muestra el PDF 
 **Convenciones**
 
 - Cada punto de la consigna arranca con su enunciado en una caja `consigna`; abajo va el desarrollo.
-- `\pendiente` marca lo que falta (aparece en rojo en el PDF). Antes de entregar no tiene que quedar ninguno: `grep -rn '\\pendiente' informe/`.
+- `\pendiente` marca lo que falta (aparece en naranja en el PDF). Antes de entregar no tiene que quedar ninguno: `grep -rn '\\pendiente' informe/`.
 - Macros: `\Zn{27}` → ℤ₂₇ · `\pmodulo{27}` → (mód 27) · `\mcd(a,n)` · `\adj(K)` · `\GL_2(\Zn{26})`.
 - Los datos de la carátula se cambian en un solo lugar: `informe/datos.tex`.
 
@@ -127,6 +127,6 @@ Las conversaciones con otras IA (ChatGPT, Gemini, etc.) se exportan a PDF desde 
 ## Pendientes
 
 - [ ] Apellido de Sofia: `informe/datos.tex`, `PDF_NAME` en `.github/workflows/compilar-informe.yml` y este README
-- [ ] Nombre de la universidad y logo para la carátula
+- [x] Nombre de la universidad y logo para la carátula
 - [ ] Fecha de la mesa (la entrega vence 96 h antes)
 - [ ] La consigna pide grupos de 3 a 4 integrantes: confirmar con la cátedra si se puede hacer de a 2

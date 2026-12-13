@@ -14,6 +14,8 @@
 
 % --- Tablas, figuras, listas ---------------------------------------
 \usepackage{xcolor}
+% Color institucional de la UNLa (bordó del logo). Se usa en la carátula, enlaces y cajas.
+\definecolor{unla}{HTML}{A11635}
 \usepackage{graphicx}
 \graphicspath{{figuras/}}
 \usepackage{booktabs}
@@ -35,8 +37,8 @@
 \usepackage{hyperref}
 \hypersetup{
   colorlinks=true,
-  linkcolor=blue!50!black,
-  urlcolor=blue!60!black,
+  linkcolor=unla!85!black,
+  urlcolor=unla,
   pdftitle={TP Integrador - Criptografia Algebraica: Cifrado de Hill},
 }
 
@@ -56,10 +58,11 @@
 \DeclareMathOperator{\GL}{GL}                     % \GL_2(\Zn{26})
 
 % --- Marcador de trabajo pendiente ---------------------------------
-% \pendiente            -> [Desarrollo pendiente] en rojo
-% \pendiente[Apellido]  -> [Apellido] en rojo
+% \pendiente            -> [Desarrollo pendiente] en naranja
+% \pendiente[Apellido]  -> [Apellido] en naranja
+% (naranja y no rojo, para que no se confunda con el bordó de la UNLa)
 % Antes de entregar, buscar "\pendiente" en todo el proyecto: no debe quedar ninguno.
-\NewDocumentCommand{\pendiente}{O{Desarrollo pendiente}}{\textcolor{red!75!black}{\textbf{[#1]}}}
+\NewDocumentCommand{\pendiente}{O{Desarrollo pendiente}}{\textcolor{orange!90!black}{\textbf{[#1]}}}
 
 % --- Teoremas ------------------------------------------------------
 \newtheorem{teorema}{Teorema}
@@ -74,7 +77,7 @@
 % --- Cajas ---------------------------------------------------------
 % Enunciado de la consigna
 \newtcolorbox{consigna}{
-  breakable, colback=blue!3!white, colframe=blue!45!black,
+  breakable, colback=unla!3!white, colframe=unla,
   boxrule=0.4pt, arc=1pt, left=6pt, right=6pt, top=4pt, bottom=4pt,
   fonttitle=\bfseries\small, fontupper=\small, title=Consigna
 }
