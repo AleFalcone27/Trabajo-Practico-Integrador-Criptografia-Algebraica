@@ -106,6 +106,7 @@ Las conversaciones con Claude (Claude Code o T3 Code abiertos en esta carpeta) q
 - Para actualizarlo a mano: `python3 herramientas/historial_ia.py` (o `--sesion <id>` para sumar una sesión nueva).
 - Se puede editar o borrar un registro a mano y no vuelve a aparecer. Lo único que no hay que tocar es la línea `<!-- historial-ia: ... -->` de cada archivo, que marca hasta dónde se exportó.
 - Los cambios del historial se suben con un commit, como cualquier otro archivo.
+- El historial arranca con el repo ya armado: lo anterior (configuración del repositorio) no se registra. Ver [`historial-ia/README.md`](historial-ia/README.md).
 
 Las conversaciones con otras IA (ChatGPT, Gemini, etc.) se exportan a PDF desde la propia plataforma y van a `informe/anexo-ia/`.
 

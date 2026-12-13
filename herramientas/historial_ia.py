@@ -8,6 +8,7 @@ prompt y respuesta.
 - Sólo AGREGA registros nuevos (posteriores a la marca "hasta" del archivo). Si se borra
   un registro a mano, no vuelve a aparecer. No borrar la línea <!-- historial-ia: ... -->.
 - Un intercambio se registra recién cuando la respuesta terminó.
+- No se registra nada anterior a la fecha de inicio de historial-ia/README.md.
 
 Uso:
   python3 herramientas/historial_ia.py --hook            (lo llama el hook Stop de Claude Code)
@@ -27,6 +28,8 @@ RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CARPETA = os.path.join(RAIZ, "historial-ia")
 TRANSCRIPCIONES = os.path.expanduser("~/.claude/projects")
 MARCA = re.compile(r"<!-- historial-ia: sesion=(\S+) hasta=(\S*) -->")
+# Fecha de inicio del historial (en historial-ia/README.md): no se registra nada anterior
+DESDE = re.compile(r"<!-- historial-ia-desde: (\S+) -->")
 
 # Metadatos que agrega la app al prompt (no los escribió la persona)
 ETIQUETAS_OCULTAS = re.compile(r"<(t3_context|system-reminder)\b[^>]*>.*?</\1>", re.S)
@@ -160,6 +163,15 @@ def encabezado(sesion, primero, entrypoint):
 
 
 # --------------------------------------------------------------------------- exportar
+def leer_desde():
+    try:
+        with open(os.path.join(CARPETA, "README.md"), encoding="utf-8") as f:
+            m = DESDE.search(f.read())
+        return m.group(1) if m else ""
+    except OSError:
+        return ""
+
+
 def archivo_de_sesion(sesion):
     for ruta in glob.glob(os.path.join(CARPETA, "*.md")):
         with open(ruta, encoding="utf-8") as f:
@@ -183,7 +195,10 @@ def exportar(transcripcion, esperar=0.0):
         if not lista or lista[-1]["completo"] or time.time() >= limite:
             break
         time.sleep(0.5)  # la última respuesta todavía se está escribiendo
-    completos = [it for it in lista if it["completo"] and it["respuesta"]]
+    desde = leer_desde()
+    completos = [
+        it for it in lista if it["completo"] and it["respuesta"] and it["prompts"][0][0] >= desde
+    ]
     if not completos:
         return None
 
