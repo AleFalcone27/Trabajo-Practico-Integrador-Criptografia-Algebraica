@@ -6,7 +6,7 @@ Trabajo Práctico Integrador de Matemática Discreta (Licenciatura en Sistemas),
 
 | | |
 |---|---|
-| **Integrantes** | Alejo Falcone · Sofia _(apellido pendiente)_ |
+| **Integrantes** | Alejo Falcone · Sofia Castro |
 | **Profesora** | Jesica Robles |
 | **Instructora** | Micaela Martínez |
 
@@ -126,7 +126,7 @@ Las conversaciones con otras IA (ChatGPT, Gemini, etc.) se exportan a PDF desde 
 
 ## Pendientes
 
-- [ ] Apellido de Sofia: `informe/datos.tex`, `PDF_NAME` en `.github/workflows/compilar-informe.yml` y este README
+- [x] Apellido de Sofia: `informe/datos.tex`, `PDF_NAME` en `.github/workflows/compilar-informe.yml` y este README
 - [x] Nombre de la universidad y logo para la carátula
 - [ ] Fecha de la mesa (la entrega vence 96 h antes)
 - [ ] La consigna pide grupos de 3 a 4 integrantes: confirmar con la cátedra si se puede hacer de a 2

@@ -17,7 +17,7 @@ concurrency:
 
 env:
   # Nombre exigido por la consigna: Apellido1_Apellido2_TPFinal_Hill.pdf
-  PDF_NAME: Falcone_Apellido_TPFinal_Hill.pdf
+  PDF_NAME: Falcone_Castro_TPFinal_Hill.pdf
 
 jobs:
   compilar:
