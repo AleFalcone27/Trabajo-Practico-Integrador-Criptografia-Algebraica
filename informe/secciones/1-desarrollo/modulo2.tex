@@ -37,7 +37,76 @@ dimensión $2\times 1$ en $\Zn{27}$, dejando asentadas todas las operaciones mat
 reducciones modulares intermedias.
 \end{consigna}
 
-\pendiente
+\paragraph{Datos y convenciones.}
+El enunciado fija tres datos: el alfabeto de $27$ símbolos de la Tabla~\ref{tab:alfabeto27},
+en el que la \texttt{Ñ} ocupa el lugar $14$ y por lo tanto se trabaja módulo $27$; la
+clave $K$; y bloques de dos letras escritos como vectores columna de $2 \times 1$. Con
+vectores columna, la clave multiplica al bloque por la izquierda:
+\[
+  C \equiv K \cdot P \pmodulo{27}.
+\]
+Es el único orden posible: $K \cdot P$ (de $2 \times 2$ por $2 \times 1$) está definido,
+mientras que $P \cdot K$ (de $2 \times 1$ por $2 \times 2$) no. Cada coordenada de $K P$ es
+el producto de una fila de $K$ por el vector $P$; después se reduce a su resto en
+$\{0, 1, \dots, 26\}$ y ese resto se vuelve a traducir a una letra con la misma tabla.
+
+La consigna no dice cómo tratar espacios, signos de puntuación o un bloque incompleto, pero
+en este caso no hace falta: \texttt{DATO} tiene cuatro letras y se divide exactamente en los
+bloques \texttt{DA} y \texttt{TO}, sin relleno.
+
+\paragraph{Primer bloque: \texttt{DA}.}
+Según la tabla, $\texttt{D} = 3$ y $\texttt{A} = 0$, así que
+$P_1 = \begin{psmallmatrix} 3 \\ 0 \end{psmallmatrix}$ y
+\[
+  C_1 = K P_1
+  = \begin{pmatrix} 5 & 2 \\ 3 & 4 \end{pmatrix} \begin{pmatrix} 3 \\ 0 \end{pmatrix}
+  = \begin{pmatrix} 5 \cdot 3 + 2 \cdot 0 \\ 3 \cdot 3 + 4 \cdot 0 \end{pmatrix}
+  = \begin{pmatrix} 15 + 0 \\ 9 + 0 \end{pmatrix}
+  = \begin{pmatrix} 15 \\ 9 \end{pmatrix}.
+\]
+Los dos valores ya están entre $0$ y $26$ ($15 = 0 \cdot 27 + 15$ y $9 = 0 \cdot 27 + 9$), así
+que la reducción módulo $27$ no los cambia. En la tabla, $15 = \texttt{O}$ y
+$9 = \texttt{J}$: el bloque \texttt{DA} se cifra como \texttt{OJ}.
+
+\paragraph{Segundo bloque: \texttt{TO}.}
+Según la tabla, $\texttt{T} = 20$ y $\texttt{O} = 15$, así que
+$P_2 = \begin{psmallmatrix} 20 \\ 15 \end{psmallmatrix}$ y
+\[
+  C_2 = K P_2
+  = \begin{pmatrix} 5 & 2 \\ 3 & 4 \end{pmatrix} \begin{pmatrix} 20 \\ 15 \end{pmatrix}
+  = \begin{pmatrix} 5 \cdot 20 + 2 \cdot 15 \\ 3 \cdot 20 + 4 \cdot 15 \end{pmatrix}
+  = \begin{pmatrix} 100 + 30 \\ 60 + 60 \end{pmatrix}
+  = \begin{pmatrix} 130 \\ 120 \end{pmatrix}.
+\]
+Ahora sí hay que reducir: se divide cada coordenada por $27$ y se toma el resto.
+\[
+  130 = 4 \cdot 27 + 22, \qquad 120 = 4 \cdot 27 + 12
+  \qquad\Longrightarrow\qquad
+  C_2 \equiv \begin{pmatrix} 22 \\ 12 \end{pmatrix} \pmodulo{27}.
+\]
+En la tabla, $22 = \texttt{V}$ y $12 = \texttt{M}$: el bloque \texttt{TO} se cifra como
+\texttt{VM}.
+
+\paragraph{Resultado.}
+La Tabla~\ref{tab:cifrado-dato} resume los dos bloques. Al unirlos se obtiene el criptograma
+\[
+  \boxed{\texttt{DATO} \;\longmapsto\; \texttt{OJVM}}
+\]
+
+\begin{table}[h]
+  \centering
+  \caption{Cifrado de \texttt{DATO} con $C \equiv K P \pmodulo{27}$.}
+  \label{tab:cifrado-dato}
+  \renewcommand{\arraystretch}{1.2}
+  \begin{tabular}{c c c c c}
+    \toprule
+    Bloque & $P$ & $K P$ & Resto mód 27 & Cifrado \\
+    \midrule
+    \texttt{DA} & $(3,\ 0)$   & $(15,\ 9)$    & $(15,\ 9)$  & \texttt{OJ} \\
+    \texttt{TO} & $(20,\ 15)$ & $(130,\ 120)$ & $(22,\ 12)$ & \texttt{VM} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
 
 % ---------------------------------------------------------------
 \subsubsection{2.2. Inversión modular y descifrado}
@@ -49,7 +118,131 @@ $K \cdot K^{-1} \equiv I \pmodulo{27}$ y descifrar el criptograma obtenido para 
 el texto plano original.
 \end{consigna}
 
-\pendiente
+\paragraph{Existencia de la inversa.}
+Por el Teorema~\ref{teo:invertibilidad} (punto 1.1), $K$ tiene inversa módulo $27$ si y
+solo si $\mcd(\det(K), 27) = 1$. El determinante es
+\[
+  \det(K) = \begin{vmatrix} 5 & 2 \\ 3 & 4 \end{vmatrix} = 5 \cdot 4 - 2 \cdot 3 = 20 - 6 = 14,
+\]
+y el algoritmo de Euclides da
+\[
+\begin{aligned}
+  27 &= 1 \cdot 14 + 13 \\
+  14 &= 1 \cdot 13 + 1 \\
+  13 &= 13 \cdot 1 + 0
+\end{aligned}
+\qquad\Longrightarrow\qquad \mcd(14, 27) = 1 .
+\]
+Se llega a lo mismo mirando los factores primos: $27 = 3^3$ y $14 = 2 \cdot 7$ no tienen
+ninguno en común. Entonces $K$ es invertible módulo $27$.
+
+\paragraph{Inverso del determinante.}
+Recorriendo el algoritmo de Euclides hacia atrás se obtiene la identidad de Bézout
+(Teorema~\ref{teo:bezout}):
+\[
+  1 = 14 - 1 \cdot 13 = 14 - (27 - 1 \cdot 14) = 2 \cdot 14 - 1 \cdot 27 .
+\]
+Al reducir módulo $27$ el término $1 \cdot 27$ se anula y queda $14 \cdot 2 \equiv 1$, es
+decir,
+\[
+  14^{-1} \equiv 2 \pmodulo{27}.
+\]
+Control: $14 \cdot 2 = 28 = 1 \cdot 27 + 1$. Es el par $2 \leftrightarrow 14$ de la
+Tabla~\ref{tab:inversos}.
+
+\paragraph{Matriz adjunta.}
+En una matriz de $2 \times 2$ se intercambian las entradas de la diagonal principal y se
+cambia el signo de las otras dos:
+\[
+  \adj(K) = \begin{pmatrix} 4 & -2 \\ -3 & 5 \end{pmatrix}.
+\]
+Como control,
+$K \cdot \adj(K) = \begin{psmallmatrix} 20 - 6 & -10 + 10 \\ 12 - 12 & -6 + 20 \end{psmallmatrix}
+= \begin{psmallmatrix} 14 & 0 \\ 0 & 14 \end{psmallmatrix} = 14 \cdot I$, que es la identidad
+$K \cdot \adj(K) = \det(K) \cdot I$ del punto 1.1.
+
+\paragraph{Cálculo de \texorpdfstring{$K^{-1}$}{la inversa}.}
+Por el Teorema~\ref{teo:invertibilidad}, $K^{-1} \equiv \det(K)^{-1} \cdot \adj(K)$:
+\[
+  K^{-1} \equiv 2 \cdot \begin{pmatrix} 4 & -2 \\ -3 & 5 \end{pmatrix}
+  = \begin{pmatrix} 8 & -4 \\ -6 & 10 \end{pmatrix}
+  \equiv \begin{pmatrix} 8 & 23 \\ 21 & 10 \end{pmatrix} \pmodulo{27}.
+\]
+Las entradas negativas se normalizan sumándoles $27$: $-4 + 27 = 23$ y $-6 + 27 = 21$.
+
+\paragraph{Verificación \texorpdfstring{$K \cdot K^{-1} \equiv I$}{K por su inversa = I}.}
+\[
+\begin{aligned}
+  K \cdot K^{-1}
+  &= \begin{pmatrix} 5 & 2 \\ 3 & 4 \end{pmatrix}
+     \begin{pmatrix} 8 & 23 \\ 21 & 10 \end{pmatrix}
+   = \begin{pmatrix}
+       5 \cdot 8 + 2 \cdot 21 & 5 \cdot 23 + 2 \cdot 10 \\
+       3 \cdot 8 + 4 \cdot 21 & 3 \cdot 23 + 4 \cdot 10
+     \end{pmatrix} \\
+  &= \begin{pmatrix} 40 + 42 & 115 + 20 \\ 24 + 84 & 69 + 40 \end{pmatrix}
+   = \begin{pmatrix} 82 & 135 \\ 108 & 109 \end{pmatrix}
+   \equiv \begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix} \pmodulo{27},
+\end{aligned}
+\]
+porque $82 = 3 \cdot 27 + 1$, $135 = 5 \cdot 27$, $108 = 4 \cdot 27$ y
+$109 = 4 \cdot 27 + 1$. En el otro orden también da la identidad:
+$K^{-1} \cdot K = \begin{psmallmatrix} 109 & 108 \\ 135 & 82 \end{psmallmatrix} \equiv I
+\pmodulo{27}$.
+
+\paragraph{Descifrado.}
+Si $C \equiv K P$, al multiplicar a izquierda por $K^{-1}$ queda
+$K^{-1} C \equiv (K^{-1} K)\, P \equiv I P = P$. Cada bloque se descifra entonces con
+\[
+  P \equiv K^{-1} \cdot C \pmodulo{27}.
+\]
+El criptograma \texttt{OJVM} de 2.1 se separa en los bloques \texttt{OJ} y \texttt{VM}.
+
+\medskip\noindent
+\textbf{Bloque \texttt{OJ}.} $\texttt{O} = 15$ y $\texttt{J} = 9$, así que
+$C_1 = \begin{psmallmatrix} 15 \\ 9 \end{psmallmatrix}$ y
+\[
+  K^{-1} C_1
+  = \begin{pmatrix} 8 & 23 \\ 21 & 10 \end{pmatrix} \begin{pmatrix} 15 \\ 9 \end{pmatrix}
+  = \begin{pmatrix} 8 \cdot 15 + 23 \cdot 9 \\ 21 \cdot 15 + 10 \cdot 9 \end{pmatrix}
+  = \begin{pmatrix} 120 + 207 \\ 315 + 90 \end{pmatrix}
+  = \begin{pmatrix} 327 \\ 405 \end{pmatrix}.
+\]
+Al reducir,
+\[
+  327 = 12 \cdot 27 + 3, \qquad 405 = 15 \cdot 27 + 0
+  \qquad\Longrightarrow\qquad
+  K^{-1} C_1 \equiv \begin{pmatrix} 3 \\ 0 \end{pmatrix} \pmodulo{27},
+\]
+y en la tabla $3 = \texttt{D}$ y $0 = \texttt{A}$: se recupera \texttt{DA}.
+
+\medskip\noindent
+\textbf{Bloque \texttt{VM}.} $\texttt{V} = 22$ y $\texttt{M} = 12$, así que
+$C_2 = \begin{psmallmatrix} 22 \\ 12 \end{psmallmatrix}$ y
+\[
+  K^{-1} C_2
+  = \begin{pmatrix} 8 & 23 \\ 21 & 10 \end{pmatrix} \begin{pmatrix} 22 \\ 12 \end{pmatrix}
+  = \begin{pmatrix} 8 \cdot 22 + 23 \cdot 12 \\ 21 \cdot 22 + 10 \cdot 12 \end{pmatrix}
+  = \begin{pmatrix} 176 + 276 \\ 462 + 120 \end{pmatrix}
+  = \begin{pmatrix} 452 \\ 582 \end{pmatrix}.
+\]
+Al reducir,
+\[
+  452 = 16 \cdot 27 + 20, \qquad 582 = 21 \cdot 27 + 15
+  \qquad\Longrightarrow\qquad
+  K^{-1} C_2 \equiv \begin{pmatrix} 20 \\ 15 \end{pmatrix} \pmodulo{27},
+\]
+y en la tabla $20 = \texttt{T}$ y $15 = \texttt{O}$: se recupera \texttt{TO}.
+
+\paragraph{Resultado y comprobación.}
+\[
+  \boxed{\;K^{-1} \equiv \begin{pmatrix} 8 & 23 \\ 21 & 10 \end{pmatrix} \pmodulo{27},
+  \qquad \texttt{OJVM} \;\longmapsto\; \texttt{DATO}\;}
+\]
+Se recupera exactamente el texto plano de 2.1. Esto confirma también el cifrado: como
+$K K^{-1} \equiv I$, de $K^{-1} C \equiv P$ se deduce
+$C \equiv K (K^{-1} C) \equiv K P$, así que \texttt{OJVM} es efectivamente el cifrado de
+\texttt{DATO}.
 
 % ---------------------------------------------------------------
 \subsubsection{2.3. Experimento de contraste con IA}
@@ -64,4 +257,18 @@ indescifrable.
 El análisis completo de este experimento se documenta en la Sección~\ref{sec:bitacora},
 Hallazgo~1.
 
-\pendiente[Resumen breve del resultado]
+\paragraph{Primer intento, descartado.}
+Un primer intento se hizo con Codex (OpenAI), en la misma conversación en la que se habían
+resuelto los puntos 2.1 y 2.2 (Anexo, conversación N.\textsuperscript{o}~2). El prompt pedía
+cifrar \texttt{DATO} con la clave $K$ sin mencionar la \texttt{Ñ} ni el alfabeto, pero el
+modelo ya tenía en su contexto la tabla de $27$ símbolos del enunciado y el repositorio del
+trabajo. Respondió que la pregunta no especificaba el alfabeto, adoptó igualmente el de
+$27$ símbolos del TP, obtuvo \texttt{OJVM} y concluyó, correctamente, que $K$ es invertible
+módulo $27$.
+
+En ese intento el modelo no cometió ningún error, pero no sirve como contraste: la consigna
+busca ver qué alfabeto asume una IA que no sabe que la \texttt{Ñ} forma parte del alfabeto,
+y este modelo lo sabía por la conversación previa. El experimento se repite en una
+conversación nueva, sin el enunciado ni el repositorio.
+
+\pendiente[Resultado del experimento en una conversación nueva]
