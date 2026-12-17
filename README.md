@@ -37,6 +37,7 @@ El cifrado de Hill cifra bloques de letras multiplicándolos por una matriz clav
 ├── historial-ia/                 Historial de los chats con Claude (se genera solo)
 ├── herramientas/                 Script que arma el historial
 ├── planillas/                    Excel / Sheets (herramienta de Hill del Módulo 3)
+├── presentacion/                PowerPoint para la defensa (Módulo 4 paso a paso)
 ├── .claude/settings.json         Hook que actualiza el historial al final de cada respuesta
 └── .github/workflows/            Compilación automática del PDF
 ```
