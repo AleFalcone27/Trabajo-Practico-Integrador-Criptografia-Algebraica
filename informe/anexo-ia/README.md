@@ -1,6 +1,6 @@
 # Conversaciones con IA (Anexo de trazabilidad)
 
-> Los chats con Claude no hace falta exportarlos: se registran solos en [`historial-ia/`](../../historial-ia/). Esta carpeta es para las demás IA (ChatGPT, Gemini, etc.).
+> Los chats con Claude no hace falta exportarlos: se registran solos en [`historial-ia/`](../../historial-ia/). Las exportaciones en texto o Markdown de otras IA también van ahí. Esta carpeta es para las exportaciones en PDF de las demás IA (ChatGPT, Gemini, etc.).
 
 Acá va la exportación **completa** en PDF de cada conversación con una IA usada para el TP: prompts iniciales, repreguntas y correcciones. La consigna lo pone como condición de aprobación.
 

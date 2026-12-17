@@ -108,7 +108,7 @@ Las conversaciones con Claude (Claude Code o T3 Code abiertos en esta carpeta) q
 - Los cambios del historial se suben con un commit, como cualquier otro archivo.
 - El historial arranca con el repo ya armado: lo anterior (configuración del repositorio) no se registra. Ver [`historial-ia/README.md`](historial-ia/README.md).
 
-Las conversaciones con otras IA (ChatGPT, Gemini, etc.) se exportan a PDF desde la propia plataforma y van a `informe/anexo-ia/`.
+Las conversaciones con otras IA (ChatGPT, Codex, Gemini, etc.) se exportan desde la propia plataforma. Si la exportación es texto o Markdown, va completa a `historial-ia/` como `AAAA-MM-DD_<herramienta>_<tema>.md`; si es PDF, va a `informe/anexo-ia/`. En los dos casos se suma una fila a la tabla del anexo.
 
 ### Uso de IA (condición de aprobación)
 
