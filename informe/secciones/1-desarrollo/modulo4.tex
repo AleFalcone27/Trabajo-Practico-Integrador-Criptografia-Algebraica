@@ -21,7 +21,120 @@ Demostrar analíticamente por qué los primeros 9 caracteres del encabezado
 recuperar la matriz clave $K$ de manera única en $\Zn{26}$.
 \end{consigna}
 
-\pendiente
+\paragraph{El ataque de texto plano conocido.}
+El cifrado de Hill de $3 \times 3$ cifra cada bloque columna $P_i$ de tres letras como
+$C_i \equiv K P_i \pmodulo{26}$. El analista conoce tres bloques de texto plano y sus
+cifrados, y si los pone como columnas de dos matrices, $P = (P_1 \mid P_2 \mid P_3)$ y
+$C = (C_1 \mid C_2 \mid C_3)$, las tres ecuaciones vectoriales se reúnen en una sola
+ecuación matricial:
+\[
+  K \cdot P \equiv C \pmodulo{26}.
+\]
+La incógnita es $K$. Si $P$ fuera invertible módulo $26$, alcanzaría con multiplicar a
+derecha por $P^{-1}$ para obtener $K \equiv C \cdot P^{-1}$. Por el
+Teorema~\ref{teo:invertibilidad}, aplicado a $P$ en lugar de $K$, eso ocurre si y solo si
+$\mcd(\det(P), 26) = 1$.
+
+\paragraph{Matrices de texto plano y criptograma.}
+Con el alfabeto inglés ($\texttt{A} = 0, \dots, \texttt{Z} = 25$), los primeros nueve
+caracteres del encabezado y del criptograma forman los bloques de la
+Tabla~\ref{tab:bloques-authlogin}.
+
+\begin{table}[h]
+  \centering
+  \caption{Bloques 1 a 3 del encabezado y del criptograma.}
+  \label{tab:bloques-authlogin}
+  \renewcommand{\arraystretch}{1.2}
+  \begin{tabular}{c c c c c}
+    \toprule
+    Bloque & Texto plano & $P_i$ & Cifrado & $C_i$ \\
+    \midrule
+    1 & \texttt{AUT} & $(0,\ 20,\ 19)$ & \texttt{FQB} & $(5,\ 16,\ 1)$ \\
+    2 & \texttt{HLO} & $(7,\ 11,\ 14)$ & \texttt{IRR} & $(8,\ 17,\ 17)$ \\
+    3 & \texttt{GIN} & $(6,\ 8,\ 13)$  & \texttt{HYJ} & $(7,\ 24,\ 9)$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\noindent Escritos como columnas:
+\[
+  P = \begin{pmatrix} 0 & 7 & 6 \\ 20 & 11 & 8 \\ 19 & 14 & 13 \end{pmatrix},
+  \qquad
+  C = \begin{pmatrix} 5 & 8 & 7 \\ 16 & 17 & 24 \\ 1 & 17 & 9 \end{pmatrix}.
+\]
+
+\paragraph{\texorpdfstring{$P$}{P} no es invertible módulo 26.}
+Por la regla de Sarrus,
+\[
+\begin{aligned}
+  \det(P) &= (0 \cdot 11 \cdot 13 + 7 \cdot 8 \cdot 19 + 6 \cdot 20 \cdot 14)
+           - (6 \cdot 11 \cdot 19 + 0 \cdot 8 \cdot 14 + 7 \cdot 20 \cdot 13) \\
+          &= (0 + 1064 + 1680) - (1254 + 0 + 1820) = 2744 - 3074 = -330 .
+\end{aligned}
+\]
+Como $-330 = (-13) \cdot 26 + 8$, se tiene $\det(P) \equiv 8 \pmodulo{26}$, y el algoritmo
+de Euclides da
+\[
+\begin{aligned}
+  26 &= 3 \cdot 8 + 2 \\
+   8 &= 4 \cdot 2 + 0
+\end{aligned}
+\qquad\Longrightarrow\qquad \mcd(8, 26) = 2 \neq 1 .
+\]
+Por el Teorema~\ref{teo:invertibilidad}, $P$ no tiene inversa módulo $26$ y la fórmula
+$K \equiv C \cdot P^{-1}$ no puede aplicarse. Esto todavía no prueba que $K$ no se pueda
+recuperar: falta ver que la ecuación $K P \equiv C$ tiene más de una solución.
+
+\paragraph{La ecuación tiene ocho soluciones.}
+Sea $m = (13,\ 13,\ 0)$, un vector fila. El producto $m \cdot P$ es $13$ veces la suma de
+las dos primeras filas de $P$:
+\[
+  m \cdot P = 13 \cdot (20,\ 18,\ 14) = (260,\ 234,\ 182) = 26 \cdot (10,\ 9,\ 7)
+  \equiv (0,\ 0,\ 0) \pmodulo{26}.
+\]
+Da cero porque $20$, $18$ y $14$ son pares: es el divisor de cero $2 \cdot 13 \equiv 0$.
+Sea $E$ cualquier matriz de $3 \times 3$ cuyas filas son $(0, 0, 0)$ o $m$. Cada fila de
+$E \cdot P$ es $(0,0,0) \cdot P$ o $m \cdot P$, así que $E \cdot P \equiv 0$, y para la clave
+real $K$ vale
+\[
+  (K + E) \cdot P = K P + E P \equiv C + 0 = C \pmodulo{26}.
+\]
+Hay $2^3 = 8$ matrices $E$ posibles, todas distintas módulo $26$, y por lo tanto ocho
+matrices $K + E$ que cifran \texttt{AUTHLOGIN} exactamente como \texttt{FQBIRRHYJ}. Con
+esos nueve caracteres el analista no puede distinguir la clave real de las otras siete.
+
+No hay más soluciones que esas ocho. Si $K' P \equiv C$, entonces $(K' - K)\, P \equiv 0$,
+y cada fila $x = (x_1, x_2, x_3)$ de $K' - K$ cumple $x \cdot P \equiv 0 \pmodulo{26}$, es
+decir, $x \cdot P$ es múltiplo de $2$ y de $13$:
+\begin{itemize}[nosep]
+  \item \textbf{Módulo 13.} $\det(P) = -330 = (-26) \cdot 13 + 8 \equiv 8 \not\equiv 0$.
+    Como $13$ es primo, $\mcd(8, 13) = 1$ y $P$ es invertible módulo $13$; multiplicando
+    $x \cdot P \equiv 0$ por $P^{-1}$ queda $x \equiv (0, 0, 0) \pmodulo{13}$.
+  \item \textbf{Módulo 2.} Al reducir las entradas de $P$ a su paridad,
+    \[
+      P \equiv \begin{pmatrix} 0 & 1 & 0 \\ 0 & 1 & 0 \\ 1 & 0 & 1 \end{pmatrix}
+      \pmodulo{2},
+    \]
+    y $x \cdot P \equiv (x_3,\ x_1 + x_2,\ x_3) \equiv (0, 0, 0)$ obliga a $x_3 \equiv 0$ y
+    $x_1 \equiv x_2$. Entonces $x \equiv (0, 0, 0)$ o $x \equiv (1, 1, 0) \pmodulo{2}$.
+\end{itemize}
+Un vector múltiplo de $13$ con esas paridades es $(0, 0, 0)$ o $(13, 13, 0) = m$. Cada fila
+de $K' - K$ es una de esas dos, así que $K' = K + E$ para alguna de las ocho matrices $E$.
+
+\paragraph{Interpretación.}
+El problema está en el factor $2$ de $26 = 2 \cdot 13$. Módulo $2$, los bloques \texttt{AUT}
+y \texttt{GIN} son el mismo vector, $(0, 20, 19) \equiv (6, 8, 13) \equiv (0, 0, 1)$: las
+columnas de $P$ son linealmente dependientes módulo $2$ y el tercer bloque no aporta
+información nueva sobre la paridad de las entradas de $K$. Módulo $13$, en cambio, $P$ es
+invertible. Por el Teorema Chino del Resto, conocer $K$ módulo $26$ equivale a conocerla
+módulo $2$ y módulo $13$: el texto conocido fija $K$ módulo $13$, pero cada una de sus tres
+filas admite dos valores módulo $2$, y de ahí salen las $2^3 = 8$ claves posibles.
+
+\paragraph{Conclusión.}
+Los primeros nueve caracteres no alcanzan porque $\det(P) \equiv 8$ comparte el factor $2$
+con $26$. Para despejar $K$ hacen falta tres bloques conocidos cuya matriz tenga
+determinante coprimo con $26$, es decir, impar y no múltiplo de $13$. Es lo que se busca en
+el punto 4.2 al desplazar la ventana.
 
 % ---------------------------------------------------------------
 \subsubsection{4.2. Ataque por ventana deslizante}
