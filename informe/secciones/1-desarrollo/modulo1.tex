@@ -347,8 +347,15 @@ nulo, sumarle a una fila un múltiplo de otra, intercambiar dos filas), se lleva
 izquierda a la identidad. Al terminar, la parte derecha es la inversa:
 \[ (A \mid I) \;\longrightarrow\; (I \mid A^{-1}). \]
 Si la parte izquierda no puede llevarse a $I$ porque aparece una fila de ceros, $A$ no es
-invertible. En $\Zn{n}$, dividir una fila por un pivote $p$ significa multiplicarla por
-$p^{-1}$, así que sólo pueden usarse como pivotes elementos coprimos con $n$.
+invertible. En $\Zn{n}$, dividir una fila por un pivote $a$ significa multiplicarla por
+$a^{-1}$, así que sólo pueden usarse como pivotes elementos coprimos con $n$. Con $n$
+compuesto eso complica el método: puede que ninguna entrada de una columna sirva de pivote y
+que la matriz sea invertible igual. Por ejemplo,
+$\begin{psmallmatrix} 2 & 13 \\ 13 & 2 \end{psmallmatrix}$ tiene determinante
+$4 - 169 = -165 \equiv 17 \pmodulo{26}$ y $\mcd(17, 26) = 1$, pero ni $2$ ni $13$ son
+coprimos con $26$: hay que sumarle antes la segunda fila a la primera, que queda $(15, 15)$,
+y $15$ sí es invertible. Para decidir si una matriz es invertible módulo $n$ conviene mirar
+el determinante (Teorema~\ref{teo:invertibilidad}).
 
 \begin{ejemplo}[Inversa por Gauss-Jordan]\label{ej:gauss-jordan}
 Sea $A = \begin{psmallmatrix} 2 & 1 \\ 5 & 3 \end{psmallmatrix}$.
@@ -454,7 +461,8 @@ reemplazando $s\,d$ por $1 - n\,t$ según \eqref{eq:bezout-det}:
 Es una igualdad entre matrices enteras, y todas las entradas de $n\,(t \cdot I)$ son
 múltiplos de $n$. Luego $K \cdot L \equiv I \pmodulo{n}$. Del mismo modo, a partir de
 $\adj(K) \cdot K = d \cdot I$ se obtiene $L \cdot K = I - n\,(t \cdot I) \equiv I$. Por lo
-tanto $L$ es inversa de $K$ módulo $n$. Además, \eqref{eq:bezout-det} dice que
+tanto $L$ es inversa de $K$ módulo $n$, y reduciendo sus entradas módulo $n$
+(Lema~\ref{lema:compatibilidad}) se obtiene la inversa en $\Zn{n}$. Además, \eqref{eq:bezout-det} dice que
 $d\,s \equiv 1$, es decir, $s \equiv d^{-1} \pmodulo{n}$, y entonces
 $K^{-1} \equiv d^{-1} \cdot \adj(K)$.
 
@@ -536,7 +544,7 @@ Sea $M = \begin{psmallmatrix} 3 & 5 \\ 2 & 7 \end{psmallmatrix}$ en $\Zn{26}$.
 \begin{ejemplo}[Una matriz no invertible en $\Zn{26}$]\label{ej:no-invertible}
 Sea $T = \begin{psmallmatrix} 2 & 4 \\ 1 & 3 \end{psmallmatrix}$. Como $\det(T) = 2$ y
 $\mcd(2, 26) = 2 \neq 1$, el teorema dice que $T$ no tiene inversa módulo $26$. El motivo se ve
-en el divisor de cero $2 \cdot 13 \equiv 0$: $T$ manda dos bloques distintos al mismo,
+en los divisores de cero $2$ y $13$, que cumplen $2 \cdot 13 \equiv 0$: $T$ manda dos bloques distintos al mismo,
 \[
   T \begin{pmatrix} 0 \\ 0 \end{pmatrix} = \begin{pmatrix} 0 \\ 0 \end{pmatrix},
   \qquad
@@ -608,7 +616,9 @@ la única combinación con $\alpha u + \beta v = 0$ es $\alpha = \beta = 0$. Com
 todo elemento no nulo es invertible, eso equivale a que $u \neq 0$ y $v$ no sea múltiplo de
 $u$, o sea, a que $v \neq \lambda u$ para todo $\lambda \in \Zn{p}$: si $\beta \neq 0$, de
 $\alpha u + \beta v = 0$ sale $v = -\beta^{-1}\alpha\, u$, y si $\beta = 0$, $\alpha u = 0$
-con $u \neq 0$ obliga a $\alpha = 0$.
+con $u \neq 0$ obliga a $\alpha = 0$. Al revés, si $u = 0$ sirve $\alpha = 1$, $\beta = 0$, y
+si $v = \lambda u$ sirve $\alpha = \lambda$, $\beta = -1$: en los dos casos hay una
+combinación no trivial.
 
 \begin{lema}\label{lema:columnas}
 Sean $p$ primo y $K = \begin{psmallmatrix} a & b \\ c & d \end{psmallmatrix}$, con columnas
@@ -713,8 +723,10 @@ $27 = 3^3$ no se puede escribir como producto de dos factores coprimos mayores q
 ($27 = 3 \cdot 9$, pero $\mcd(3, 9) = 3$), así que el Teorema Chino del Resto no lo separa.
 Tampoco se puede aplicar el Lema~\ref{lema:columnas} directamente en $\Zn{27}$, porque $27$ no
 es primo: $u = (1, 0)^{\mathsf T}$ y $v = (0, 3)^{\mathsf T}$ no son múltiplos uno del otro,
-pero $\begin{psmallmatrix} 1 & 0 \\ 0 & 3 \end{psmallmatrix}$ tiene determinante $3$ y no es
-invertible.
+pero tampoco son linealmente independientes, porque
+$0 \cdot u + 9 \cdot v = (0, 27)^{\mathsf T} \equiv 0$, y
+$\begin{psmallmatrix} 1 & 0 \\ 0 & 3 \end{psmallmatrix}$ tiene determinante $3$ y no es
+invertible. En $\Zn{27}$ no alcanza con mirar si una columna es múltiplo de la otra.
 
 La condición, en cambio, sólo depende de los restos módulo $3$. El único primo que divide a
 $27$ es $3$, así que, con $K_3 = K \ \text{mód}\ 3$,
@@ -744,8 +756,11 @@ $48 \cdot 9^4 = 48 \cdot 6561 = 314\,928$.
 
 % ---------------------------------------------------------------
 \paragraph{Fórmula general.}
-Las dos cuentas son casos de una misma fórmula. El Teorema Chino del Resto separa $n$ en
-potencias de primos distintos, y cada potencia $p^k$ aporta, como en el Paso~3,
+Las dos cuentas son casos de una misma fórmula. Aplicando el Teorema Chino del Resto una vez
+por cada primo (por inducción en la cantidad de primos que dividen a $n$), $n$ se separa en
+potencias de primos distintos. Cada potencia $p^k$ aporta, con el argumento del Paso~3 (la
+invertibilidad depende sólo de los restos módulo $p$, y cada columna de $\Zn{p}^2$ tiene
+$p^{2(k-1)}$ columnas de $\Zn{p^k}^2$ con ese resto),
 $(p^2 - 1)(p^2 - p) \cdot p^{4(k-1)}
  = p^{4k} \bigl(1 - \tfrac{1}{p}\bigr)\bigl(1 - \tfrac{1}{p^2}\bigr)$ claves. Entonces
 \[

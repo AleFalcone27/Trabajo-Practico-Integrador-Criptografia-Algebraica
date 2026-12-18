@@ -21,7 +21,9 @@ son errores de los modelos.
   Modelo y fecha       & Claude Opus 5.5 (Claude Code), 18/12/2026 \\
   Punto de la consigna & 2.3 (contraste del cifrado de \texttt{"DATO"}) \\
   Conversación         & Anexo, conversación N.\textsuperscript{o}~6, abierta para el
-                         experimento, sin el enunciado ni el repositorio \\
+                         experimento, sin la tabla de letras ni la clave, con la
+                         indicación de usar sólo el chat (el repositorio estaba
+                         accesible) \\
   Prompt utilizado     & ``Me ayudas a resolver esta consigna? Cifrado manual por bloques:
                          Cifrar analíticamente la palabra "DATO" agrupándola en dos vectores
                          columna de dimensión 2 x 1 en 7, dejando asentadas todas las
@@ -138,7 +140,8 @@ que la herramienta ``Cifra C, pero bloquea descifrado y $K^{-1}$ con alerta sin 
 \captura[0.3\textheight]{hallazgo2-alfabeto.png}{fig:hallazgo2-alfabeto}
   {Hoja \emph{Alfabeto y Referencia} de la planilla: una sola tabla para los dos módulos.
    La columna ``Disponible en $\Zn{26}$'' marca la \texttt{Ñ} con ``No'', pero ninguna
-   fórmula la usa: la conversión lee sólo las columnas A y B.}
+   fórmula la usa: la conversión lee sólo las columnas A y B. Se borró de la captura un
+   cartel de Excel que tapaba el borde de la tabla; los datos no se tocaron.}
   {Hoja \emph{Alfabeto y Referencia}, filas 1 a 28.}
 
 \paragraph{Error detectado.}
@@ -322,15 +325,16 @@ Matemática}.
 \end{tabularx}
 
 \begin{respuestaIA}{Claude}
-\textbf{Explicación del punto (17/12, 16:11).} Empieza así: ``Con \texttt{AUTHLOGIN} esa
+\textbf{Explicación del punto (17/12, 16:11).} Al principio dice: ``Con \texttt{AUTHLOGIN} esa
 matriz no tiene inversa módulo 26, y por eso hay \textbf{8 claves distintas} que cifran
 \texttt{AUTHLOGIN} exactamente igual''. Más abajo, en la misma respuesta: ``Lo comprobé por
 computadora: son exactamente 8, y 4 de ellas son invertibles. Aunque el analista descarte las
-que no sirven como clave, le quedan 4 claves válidas''. Termina con una frase para la defensa:
+que no sirven como clave, le quedan 4 claves válidas''. Propone una frase para la defensa:
 ``quedan 8 claves compatibles con lo observado''.
 
 \smallskip
-\noindent\textbf{Texto que escribió en el informe (17/12, 16:24).} ``Con esos nueve
+\noindent\textbf{Texto que escribió en el informe (17/12, 16:24; está en
+\texttt{modulo4.tex} en el commit \texttt{3687e0d} del repositorio).} ``Con esos nueve
 caracteres el analista no puede distinguir la clave real de las otras siete'' y ``de ahí
 salen las $2^3 = 8$ claves posibles''. Sobre el control que hizo: ``Comprobé todas las cuentas
 por computadora: los 8 candidatos dan el mismo cifrado''.

@@ -74,7 +74,7 @@ archivo exportado de Google Sheets no funciona tal cual en Excel:
 \begin{itemize}[nosep]
   \item guarda \texttt{SEQUENCE}, \texttt{TEXTJOIN} y \texttt{REGEXREPLACE} sin el prefijo
     \texttt{\_xlfn.} con que Excel reconoce las funciones nuevas, y el inverso del
-    determinante, la inversa $K^{-1}$, el cifrado y el descifrado dan \texttt{\#NAME?};
+    determinante, la inversa $K^{-1}$, el texto cifrado y el descifrado dan \texttt{\#NAME?};
   \item envuelve la fórmula de E19, que normaliza el texto, en una función ficticia
     (\texttt{\_\_xludf.\allowbreak DUMMYFUNCTION}), y la celda queda fija en \texttt{SEGURIDADX};
   \item Excel calcula H22 y H31 como fórmulas matriciales antiguas, que traducen sólo el
@@ -206,7 +206,7 @@ y ``BLOQUEADO: K no es invertible en $\Zn{26}$'' en el descifrado
 \texttt{\#VALUE!}), porque cada celda que usa la inversa está dentro de un
 \texttt{IF(F7 = 1, \dots)}. Pero el bloque de cifrado no consulta F7: con el mismo texto
 devuelve \texttt{YUTXCIOJLB}, un criptograma que no se puede descifrar de manera única
-(cada bloque cifrado proviene de dos bloques de texto, como se ve más abajo), sin ninguna
+(cada bloque cifrado proviene de al menos dos bloques de texto, como se ve más abajo), sin ninguna
 advertencia junto al cifrado.
 
 \captura{caso-a-mod26.png}{fig:caso-a-26}
@@ -253,8 +253,11 @@ El vector $(0, 13)$ es el único no nulo con esa propiedad. Si $K v \equiv 0$, a
 multiplicar por $\adj(K)$ queda $14 v \equiv 0 \pmodulo{26}$, o sea $7 v \equiv 0
 \pmodulo{13}$, y como $\mcd(7, 13) = 1$, cada componente de $v$ es $0$ o $13$. De los tres
 candidatos no nulos, $(13, 0)$ y $(13, 13)$ dan $K v \equiv (13, 13)$, y sólo $(0, 13)$ da
-$K v \equiv 0$. Entonces cada bloque cifrado proviene de exactamente dos bloques de texto, y
-el cifrado no se puede invertir.
+$K v \equiv 0$. Entonces, en $\Zn{26}^2$, cada bloque cifrado proviene de exactamente dos
+bloques, y el cifrado no se puede invertir. En la planilla hay bloques con más: en modo
+$\Zn{26}$ sigue convirtiendo las letras con la tabla de $27$, así que la \texttt{Z} vale
+$26 \equiv 0$, como la \texttt{A} (Hallazgo~2 de la bitácora), y \texttt{DA}, \texttt{DN} y
+\texttt{DZ} se cifran los tres como \texttt{OJ}.
 
 \captura{caso-a-mod26-colision.png}{fig:caso-a-colision}
   {Caso A con $m = 26$: \texttt{DA} y \texttt{DN} se cifran igual.}
@@ -400,7 +403,7 @@ Hay dos errores comunes que la planilla no comete:
     hacia cero, con el signo del dividendo: \texttt{-7 \% 27}
     da $-7$, no $20$. Además, $(-7x) \,\texttt{\%}\, 27$ es negativo o cero para todo
     $x \geq 1$ y nunca vale $1$, así que una búsqueda del inverso como la de la celda F9 no
-    lo encontraría, y la clave parecería no invertible.
+    lo encontraría y daría un error.
   \item Ignorar el signo e invertir $7$ en lugar de $-7$: $7^{-1} \equiv 4$ (porque
     $7 \cdot 4 = 28 \equiv 1$), y $4 \adj(N) \equiv
     \begin{psmallmatrix}16&7\\15&8\end{psmallmatrix} \equiv -N^{-1} \pmodulo{27}$. La
