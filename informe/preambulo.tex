@@ -66,6 +66,20 @@
 % Antes de entregar, buscar "\pendiente" en todo el proyecto: no debe quedar ninguno.
 \NewDocumentCommand{\pendiente}{O{Desarrollo pendiente}}{\textcolor{orange!90!black}{\textbf{[#1]}}}
 
+% \captura{archivo}{etiqueta}{epígrafe}{qué cargar en la planilla}
+% Inserta figuras/archivo. Mientras la captura no exista, deja un recuadro con las
+% instrucciones para sacarla, así el PDF compila igual.
+% Altura máxima opcional: \captura[0.3\textheight]{...}{...}{...}{...}
+\NewDocumentCommand{\captura}{O{0.42\textheight} m m m m}{%
+  \begin{figure}[htbp]
+    \centering
+    \IfFileExists{figuras/#2}%
+      {\includegraphics[width=\textwidth,height=#1,keepaspectratio]{#2}}%
+      {\fbox{\parbox{0.92\textwidth}{\centering\small
+        \pendiente[{Falta la captura \texttt{figuras/#2}}]\\[2pt] #5}}}%
+    \caption{#4}\label{#3}
+  \end{figure}}
+
 % --- Teoremas ------------------------------------------------------
 \newtheorem{teorema}{Teorema}
 \newtheorem{lema}[teorema]{Lema}
