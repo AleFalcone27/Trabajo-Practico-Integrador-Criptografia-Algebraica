@@ -9,6 +9,10 @@ Este script sólo corrige cómo quedaron guardadas las fórmulas, sin cambiar su
    queda fija en SEGURIDADX. Se restaura la fórmula original de Google Sheets.
 3. H22 y H31 (TEXTJOIN con VLOOKUP sobre un rango) se marcan como matriz dinámica, que es
    como las calcula Google Sheets. Como matriz antigua, Excel traduce sólo el primer bloque.
+4. G24 y G33 (sexto bloque del cifrado y del descifrado) quedaron como matriz de una sola
+   celda, mientras que las de los bloques 1 a 5 ocupan dos filas (B24:B25, ...). Así G25 y
+   G34 quedan vacías y un texto de 11 o 12 letras da #N/A en H22 y H31. Se extienden a
+   G24:G25 y G33:G34, como las demás.
 Además, Excel recalcula todo al abrir el archivo y se borran los valores guardados de las
 fórmulas de la calculadora.
 
@@ -21,6 +25,7 @@ import argparse, html, os, re, zipfile
 
 CELDA = re.compile(r'<c\b[^>]*/>|<c\b[^>]*>.*?</c>', re.S)
 DINAMICAS = ("H22", "H31")
+MATRICES_2x1 = {"G24": "G24:G25", "G33": "G33:G34"}
 METADATA = ('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n'
     '<metadata xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" '
     'xmlns:xda="http://schemas.microsoft.com/office/spreadsheetml/2017/dynamicarray">'
@@ -60,6 +65,9 @@ def arreglar_celda(c, caso):
     c = re.sub(r'^(<c\b[^>]*?) t="(str|e|b|n)"', r'\1', c)  # tipo del valor en caché
     if ref in DINAMICAS:
         c = re.sub(r'^<c\b([^>]*?)>', r'<c\1 cm="1">', c)
+    if ref in MATRICES_2x1:
+        assert c.count('ref="%s"' % ref) == 1
+        c = c.replace('ref="%s"' % ref, 'ref="%s"' % MATRICES_2x1[ref])
     return c
 
 def construir(src, dst, caso=None):
@@ -114,6 +122,7 @@ if __name__ == "__main__":
         "caso-b": (27, (6, 9, 4, 6), "AADY"),
         "caso-c": (27, (2, 5, 3, 4), "SEGURIDAD"),
         "hallazgo-alfabeto-26": (26, (3, 3, 2, 5), "HOLA"),
+        "texto-12-letras": (27, (5, 2, 3, 4), "CRIPTOGRAFIA"),   # seis bloques: SXRHVMMJKTNX
     }
     for nombre, (m, k, t) in casos.items():
         construir(ORIGINAL, os.path.join(a.casos, nombre + ".xlsx"), caso_de(m, k, t))
