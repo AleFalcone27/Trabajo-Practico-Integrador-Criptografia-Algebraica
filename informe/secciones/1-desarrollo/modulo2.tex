@@ -39,7 +39,7 @@ reducciones modulares intermedias.
 
 \paragraph{Datos y convenciones.}
 El enunciado fija tres datos: el alfabeto de $27$ símbolos de la Tabla~\ref{tab:alfabeto27},
-en el que la \texttt{Ñ} ocupa el lugar $14$ y por lo tanto se trabaja módulo $27$; la
+en el que la \texttt{Ñ} vale $14$ y que, al tener $27$ símbolos, lleva a trabajar módulo $27$; la
 clave $K$; y bloques de dos letras escritos como vectores columna de $2 \times 1$. Con
 vectores columna, la clave multiplica al bloque por la izquierda:
 \[
@@ -120,7 +120,7 @@ el texto plano original.
 
 \paragraph{Existencia de la inversa.}
 Por el Teorema~\ref{teo:invertibilidad} (punto 1.1), $K$ tiene inversa módulo $27$ si y
-solo si $\mcd(\det(K), 27) = 1$. El determinante es
+sólo si $\mcd(\det(K), 27) = 1$. El determinante es
 \[
   \det(K) = \begin{vmatrix} 5 & 2 \\ 3 & 4 \end{vmatrix} = 5 \cdot 4 - 2 \cdot 3 = 20 - 6 = 14,
 \]
@@ -271,4 +271,21 @@ busca ver qué alfabeto asume una IA que no sabe que la \texttt{Ñ} forma parte 
 y este modelo lo sabía por la conversación previa. El experimento se repite en una
 conversación nueva, sin el enunciado ni el repositorio.
 
-\pendiente[Resultado del experimento en una conversación nueva]
+\paragraph{Segundo intento, en una conversación nueva.}
+El 18/12/2026 se repitió el pedido con Claude Opus 5.5 en una conversación nueva (Anexo,
+conversación N.\textsuperscript{o}~6), con la indicación de usar sólo el contexto del chat.
+El prompt copiaba el texto de la consigna 2.1, sin la tabla de letras ni la clave. Al
+copiarlo se perdió parte del símbolo $\Zn{27}$ y quedó ``en 7''. El modelo lo leyó como
+$\Zn{27}$ y de ahí dedujo el alfabeto español de $27$ letras, con \texttt{Ñ} $= 14$. Como no
+tenía la clave, eligió una propia, invertible módulo $27$, y obtuvo \texttt{GDEZ}. Cuando se
+le pasó la clave asignada obtuvo \texttt{OJVM}, el mismo resultado de 2.1, y agregó que en
+$\Zn{26}$ esa clave no serviría, porque $\mcd(14, 26) = 2$.
+
+\paragraph{Conclusión.}
+En los dos intentos el modelo usó el alfabeto con \texttt{Ñ}, y sus resultados se descifran
+sin problema. No hizo falta nombrarle la letra: el $27$ de la consigna 2.1 alcanzó para que
+la dedujera, aun con el símbolo incompleto. Para que trabaje con el alfabeto inglés habría
+que quitarle también el módulo, y eso ya no es pedirle el punto 2.1 tal como está enunciado.
+El error que anticipa la consigna (usar las $26$ letras de la A a la Z y trabajar módulo
+$26$) no se produjo. El Hallazgo~1 de la bitácora calcula qué habría dado ese error,
+\texttt{PJTJ}, y por qué ese criptograma no se puede descifrar.

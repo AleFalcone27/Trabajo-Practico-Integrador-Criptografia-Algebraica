@@ -52,7 +52,7 @@ El informe sigue el orden que pide la consigna (punto 4): primero los módulos 1
 | | 2.1 · 2.2 · 2.3 | Cifrar "DATO" en ℤ₂₇ · K⁻¹ y descifrado · experimento sin Ñ | `secciones/1-desarrollo/modulo2.tex` | |
 | | 4.1 · 4.2 | Criptoanálisis 3×3: singularidad · ventana deslizante | `secciones/1-desarrollo/modulo4.tex` | |
 | 2. Casos de prueba extremos | 3.1 a 3.4 | Casos A–D sobre la herramienta (planilla o Colab) | `secciones/2-casos-prueba/modulo3.tex` | |
-| 3. Bitácora de auditoría | — | Mínimo 2 errores de la IA (uno sale del 2.3) | `secciones/3-bitacora.tex` | |
+| 3. Bitácora de auditoría | — | Mínimo 2 errores de la IA (hay tres, más el experimento del 2.3) | `secciones/3-bitacora.tex` | |
 | 4. Anexo de trazabilidad | — | Todas las conversaciones con IA, completas | `secciones/4-anexo.tex` | |
 
 ## Cómo trabajamos
@@ -129,5 +129,5 @@ Las conversaciones con otras IA (ChatGPT, Codex, Gemini, etc.) se exportan desde
 
 - [x] Apellido de Sofia: `informe/datos.tex`, `PDF_NAME` en `.github/workflows/compilar-informe.yml` y este README
 - [x] Nombre de la universidad y logo para la carátula
-- [ ] Fecha de la mesa (la entrega vence 96 h antes)
+- [x] Fecha de la mesa: lunes 21/12/2026 (la entrega vence 96 h antes)
 - [ ] La consigna pide grupos de 3 a 4 integrantes: confirmar con la cátedra si se puede hacer de a 2

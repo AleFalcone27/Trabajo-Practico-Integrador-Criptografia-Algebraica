@@ -6,7 +6,7 @@
 
 \begin{consigna}
 \textbf{Escenario interceptado:} un protocolo legado cifra tramas utilizando el alfabeto
-inglés de 26 letras ($\Zn{26}$, con $A=0, B=1, \dots, Z=25$) y el cifrado de Hill de
+inglés de 26 letras ($\Zn{26}$, con $\texttt{A}=0, \texttt{B}=1, \dots, \texttt{Z}=25$) y el cifrado de Hill de
 dimensión $3\times 3$. Un analista intercepta el criptograma que comienza con
 \texttt{"FQBIRRHYJLVH..."} y conoce por la especificación del protocolo que toda trama
 inicia con el encabezado fijo de 12 caracteres \texttt{"AUTHLOGINDAT"}.
@@ -32,7 +32,7 @@ ecuación matricial:
 \]
 La incógnita es $K$. Si $P$ fuera invertible módulo $26$, alcanzaría con multiplicar a
 derecha por $P^{-1}$ para obtener $K \equiv C \cdot P^{-1}$. Por el
-Teorema~\ref{teo:invertibilidad}, aplicado a $P$ en lugar de $K$, eso ocurre si y solo si
+Teorema~\ref{teo:invertibilidad}, aplicado a $P$ en lugar de $K$, eso ocurre si y sólo si
 $\mcd(\det(P), 26) = 1$.
 
 \paragraph{Matrices de texto plano y criptograma.}
@@ -92,7 +92,8 @@ las dos primeras filas de $P$:
   m \cdot P = 13 \cdot (20,\ 18,\ 14) = (260,\ 234,\ 182) = 26 \cdot (10,\ 9,\ 7)
   \equiv (0,\ 0,\ 0) \pmodulo{26}.
 \]
-Da cero porque $20$, $18$ y $14$ son pares: es el divisor de cero $2 \cdot 13 \equiv 0$.
+Da cero porque $20$, $18$ y $14$ son pares y $2 \cdot 13 = 26 \equiv 0$: $13$ es un divisor de
+cero de $\Zn{26}$.
 Sea $E$ cualquier matriz de $3 \times 3$ cuyas filas son $(0, 0, 0)$ o $m$. Cada fila de
 $E \cdot P$ es $(0,0,0) \cdot P$ o $m \cdot P$, así que $E \cdot P \equiv 0$, y para la clave
 real $K$ vale
@@ -100,12 +101,20 @@ real $K$ vale
   (K + E) \cdot P = K P + E P \equiv C + 0 = C \pmodulo{26}.
 \]
 Hay $2^3 = 8$ matrices $E$ posibles, todas distintas módulo $26$, y por lo tanto ocho
-matrices $K + E$ que cifran \texttt{AUTHLOGIN} exactamente como \texttt{FQBIRRHYJ}. Con
-esos nueve caracteres el analista no puede distinguir la clave real de las otras siete.
+matrices $K + E$ que cifran \texttt{AUTHLOGIN} exactamente como \texttt{FQBIRRHYJ}.
+
+No todas sirven como clave, porque una clave tiene que ser invertible. Como
+$E \equiv 0 \pmodulo{13}$, las ocho tienen el mismo determinante que $K$ módulo $13$, pero no
+la misma paridad. Con la clave que se obtiene en el punto 4.2, las cuatro matrices $E$ con
+una o tres filas iguales a $m$ dan $\det(K + E) \equiv 12 \pmodulo{26}$, que es par: esas
+$K + E$ no son invertibles y el analista puede descartarlas. Las otras cuatro, con ninguna o
+dos filas iguales a $m$, dan $\det(K + E) \equiv 25$ y son claves válidas. Con esos nueve
+caracteres el analista no puede distinguir la clave real de las otras tres (ver el
+Hallazgo~4 de la bitácora).
 
 No hay más soluciones que esas ocho. Si $K' P \equiv C$, entonces $(K' - K)\, P \equiv 0$,
 y cada fila $x = (x_1, x_2, x_3)$ de $K' - K$ cumple $x \cdot P \equiv 0 \pmodulo{26}$, es
-decir, $x \cdot P$ es múltiplo de $2$ y de $13$:
+decir, cada coordenada de $x \cdot P$ es múltiplo de $2$ y de $13$:
 \begin{itemize}[nosep]
   \item \textbf{Módulo 13.} $\det(P) = -330 = (-26) \cdot 13 + 8 \equiv 8 \not\equiv 0$.
     Como $13$ es primo, $\mcd(8, 13) = 1$ y $P$ es invertible módulo $13$; multiplicando
@@ -119,7 +128,8 @@ decir, $x \cdot P$ es múltiplo de $2$ y de $13$:
     $x_1 \equiv x_2$. Entonces $x \equiv (0, 0, 0)$ o $x \equiv (1, 1, 0) \pmodulo{2}$.
 \end{itemize}
 Un vector múltiplo de $13$ con esas paridades es $(0, 0, 0)$ o $(13, 13, 0) = m$. Cada fila
-de $K' - K$ es una de esas dos, así que $K' = K + E$ para alguna de las ocho matrices $E$.
+de $K' - K$ es una de esas dos, así que $K' \equiv K + E \pmodulo{26}$ para alguna de las ocho
+matrices $E$.
 
 \paragraph{Interpretación.}
 El problema está en el factor $2$ de $26 = 2 \cdot 13$. Módulo $2$, los bloques \texttt{AUT}
@@ -128,11 +138,13 @@ columnas de $P$ son linealmente dependientes módulo $2$ y el tercer bloque no a
 información nueva sobre la paridad de las entradas de $K$. Módulo $13$, en cambio, $P$ es
 invertible. Por el Teorema Chino del Resto, conocer $K$ módulo $26$ equivale a conocerla
 módulo $2$ y módulo $13$: el texto conocido fija $K$ módulo $13$, pero cada una de sus tres
-filas admite dos valores módulo $2$, y de ahí salen las $2^3 = 8$ claves posibles.
+filas admite dos valores módulo $2$, y de ahí salen las $2^3 = 8$ soluciones de
+$K P \equiv C$, cuatro de ellas invertibles.
 
 \paragraph{Conclusión.}
 Los primeros nueve caracteres no alcanzan porque $\det(P) \equiv 8$ comparte el factor $2$
-con $26$. Para despejar $K$ hacen falta tres bloques conocidos cuya matriz tenga
+con $26$. Para despejar $K$ con la fórmula $K \equiv C \cdot P^{-1}$ hacen falta tres bloques
+conocidos cuya matriz tenga
 determinante coprimo con $26$, es decir, impar y no múltiplo de $13$. Es lo que se busca en
 el punto 4.2 al desplazar la ventana.
 
@@ -336,7 +348,7 @@ y $441 = 16 \cdot 26 + 25$, así que $\det(K) \equiv 25 \equiv -1$ y
 $\mcd(25, 26) = 1$: el receptor legítimo puede descifrar con $K^{-1}$.
 
 \paragraph{Por qué la nueva ventana resuelve la ambigüedad del punto 4.1.}
-En 4.1, las ocho candidatas eran $K + E$, con filas de $E$ iguales a $(0,0,0)$ o
+En 4.1, las ocho soluciones de $K P \equiv C$ eran $K + E$, con filas de $E$ iguales a $(0,0,0)$ o
 $m = (13, 13, 0)$. El bloque \texttt{DAT} las separa:
 \[
   m \cdot (3,\ 0,\ 19) = 13 \cdot 3 + 13 \cdot 0 + 0 \cdot 19 = 39 \equiv 13 \pmodulo{26},
@@ -345,14 +357,14 @@ que no es cero porque $\texttt{D} + \texttt{A} = 3 + 0$ es impar. Cada fila de $
 $m$ le suma $13$ a la letra correspondiente del cifrado de \texttt{DAT}. Por ejemplo, si se
 suma $m$ a la primera fila de $K$, \texttt{DAT} se cifra como \texttt{YVH}
 ($\texttt{L} = 11$ y $11 + 13 = 24 = \texttt{Y}$). Sólo con $E = 0$ se obtiene
-\texttt{LVH}, que es lo que se interceptó. Módulo $2$, \texttt{DAT} es $(1, 0, 1)$, un
-vector que no se repite entre \texttt{HLO}~$\equiv (1, 1, 0)$ y
-\texttt{GIN}~$\equiv (0, 0, 1)$: los tres bloques de la nueva ventana son linealmente
-independientes también módulo~$2$.
+\texttt{LVH}, que es lo que se interceptó. Módulo $2$, \texttt{DAT} es $(1, 0, 1)$, que no es
+\texttt{HLO}~$\equiv (1, 1, 0)$, ni \texttt{GIN}~$\equiv (0, 0, 1)$, ni su suma $(1, 1, 1)$:
+los tres bloques de la nueva ventana son linealmente independientes también módulo~$2$, como
+confirma que $\det(P) = -97$ sea impar.
 
 \paragraph{Conclusión.}
 Con doce caracteres de texto plano conocido el analista recupera la clave completa del
 cifrado de Hill de $3 \times 3$. Es la vulnerabilidad lineal del cifrado: como
 $C \equiv K P$ es lineal, alcanzan tres bloques conocidos cuya matriz sea invertible
 módulo $26$ para despejar $K$ con una sola multiplicación. Si una ventana no sirve, como la
-del punto 4.1, basta con desplazarla.
+del punto 4.1, se puede probar con otra: en este caso alcanzó con desplazarla un bloque.

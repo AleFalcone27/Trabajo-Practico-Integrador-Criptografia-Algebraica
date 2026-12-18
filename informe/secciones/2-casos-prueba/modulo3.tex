@@ -66,21 +66,26 @@ que \texttt{MMULT} y \texttt{MDETERM} se llaman igual.
 \end{table}
 
 \paragraph{Método.}
-Para cada caso se cargaron los datos en la calculadora y se registró lo que muestra. Las
+Para los Casos A, B y C se cargaron los datos en la calculadora y se registró lo que muestra
+(el Caso D es de $3 \times 3$ y se resolvió aparte). Las
 capturas se tomaron en Excel para Mac, sobre una copia de la planilla preparada para Excel
 (\texttt{planillas/\allowbreak Hill\_2x2\_\allowbreak calculadora\_\allowbreak y\_\allowbreak auditoria\_\allowbreak excel.xlsx}). Hizo falta porque el
 archivo exportado de Google Sheets no funciona tal cual en Excel:
 \begin{itemize}[nosep]
   \item guarda \texttt{SEQUENCE}, \texttt{TEXTJOIN} y \texttt{REGEXREPLACE} sin el prefijo
     \texttt{\_xlfn.} con que Excel reconoce las funciones nuevas, y el inverso del
-    determinante, $K^{-1}$, el cifrado y el descifrado dan \texttt{\#NAME?};
+    determinante, la inversa $K^{-1}$, el cifrado y el descifrado dan \texttt{\#NAME?};
   \item envuelve la fórmula de E19, que normaliza el texto, en una función ficticia
     (\texttt{\_\_xludf.\allowbreak DUMMYFUNCTION}), y la celda queda fija en \texttt{SEGURIDADX};
   \item Excel calcula H22 y H31 como fórmulas matriciales antiguas, que traducen sólo el
-    primer bloque: el Caso A da \texttt{VSVSVSVSVS}.
+    primer bloque: el Caso A da \texttt{VSVSVSVSVS};
+  \item las fórmulas matriciales del sexto bloque (G24 y G33) ocupan una sola celda, y no dos
+    como las de los bloques 1 a 5, así que con un texto de 11 o 12 letras la segunda letra
+    de ese bloque queda vacía y la traducción falla.
 \end{itemize}
-En la copia se agregaron los prefijos, se restauró la fórmula original de E19 y H22 y H31
-se marcaron como matrices dinámicas, que es como las calcula Google Sheets. El texto de las
+En la copia se agregaron los prefijos, se restauró la fórmula original de E19, H22 y H31
+se marcaron como matrices dinámicas, que es como las calcula Google Sheets, y G24 y G33 se
+extendieron a dos filas, como las de los otros bloques. El texto de las
 fórmulas de la calculadora es el de la planilla original. La copia se genera con
 \texttt{herramientas/\allowbreak planilla\_excel.py}. Los resultados coinciden con un recálculo
 independiente de las fórmulas y, en el Caso A, con el cifrado que informó Gemini desde
@@ -112,11 +117,13 @@ comportamiento por lo que la planilla calcula y no sólo por lo que muestra.
       & Clave válida, $\det(K)^{-1} = 2$,
         $K^{-1} = \begin{psmallmatrix}8&23\\21&10\end{psmallmatrix}$.
         Cifra \texttt{VSRUYFOJJX} y descifra \texttt{SEGURIDADX}
+        (Figura~\ref{fig:caso-a-27})
       & Coincide en todos los valores
       & $\mcd(14, 27) = 1$; por Bézout, $2 \cdot 14 - 27 = 1$ \\
     A & La misma $K$, $m = 26$
-      & Clave no válida, $\mcd = 2$, descifrado bloqueado y sin errores de fórmula. Igual
+      & Clave no válida, $\mcd = 2$, descifrado bloqueado y sin errores de fórmula. Aun así,
         cifra: \texttt{SEGURIDAD} da \texttt{YUTXCIOJLB} y \texttt{DADN} da \texttt{OJOJ}
+        (Figuras~\ref{fig:caso-a-26} y~\ref{fig:caso-a-colision})
       & $K$ no es invertible; \texttt{DA} y \texttt{DN} colisionan. Con el alfabeto
         \texttt{A}--\texttt{Z} el cifrado de \texttt{SEGURIDAD} es \texttt{USSUXFPJJX}
       & $14$ y $26$ son pares; $K (0, 13)^{\mathsf T} \equiv 0$. La planilla usa la tabla
@@ -124,15 +131,15 @@ comportamiento por lo que la planilla calcula y no sólo por lo que muestra.
     B & $S=\begin{psmallmatrix}6&9\\4&6\end{psmallmatrix}$, $m = 27$, texto
         \texttt{AADY}
       & $\det = 0$, $\mcd = 27$, clave no válida. Cifra \texttt{AADY} como
-        \texttt{AAAA}: colisión
+        \texttt{AAAA}: colisión (Figura~\ref{fig:caso-b})
       & $S P_b = (243, 162)^{\mathsf T} \equiv (0, 0)^{\mathsf T}$
-      & El núcleo de $S$ tiene $27$ vectores: cada cifrado proviene de $27$ textos
-        distintos \\
+      & El núcleo de $S$ tiene $27$ vectores: cada bloque cifrado proviene de $27$
+        bloques distintos \\
     C & $N=\begin{psmallmatrix}2&5\\3&4\end{psmallmatrix}$, $m = 27$, texto
         \texttt{SEGURIDAD}
       & $\det = -7$, reducido a $20$; $\det^{-1} = 23$;
         $N^{-1} = \begin{psmallmatrix}11&20\\12&19\end{psmallmatrix}$. Cifra
-        \texttt{ESJUVFGJRX} y descifra \texttt{SEGURIDADX}
+        \texttt{ESJUVFGJRX} y descifra \texttt{SEGURIDADX} (Figura~\ref{fig:caso-c})
       & Coincide en todos los valores
       & \texttt{MOD} devuelve siempre un resto entre $0$ y $26$: no hay errores de
         signo \\
@@ -198,7 +205,8 @@ y ``BLOQUEADO: K no es invertible en $\Zn{26}$'' en el descifrado
 (Figura~\ref{fig:caso-a-26}). No aparece ningún error de fórmula (\texttt{\#DIV/0!},
 \texttt{\#VALUE!}), porque cada celda que usa la inversa está dentro de un
 \texttt{IF(F7 = 1, \dots)}. Pero el bloque de cifrado no consulta F7: con el mismo texto
-devuelve \texttt{YUTXCIOJLB}, un criptograma que nadie puede descifrar, sin ninguna
+devuelve \texttt{YUTXCIOJLB}, un criptograma que no se puede descifrar de manera única
+(cada bloque cifrado proviene de dos bloques de texto, como se ve más abajo), sin ninguna
 advertencia junto al cifrado.
 
 \captura{caso-a-mod26.png}{fig:caso-a-26}
@@ -219,9 +227,10 @@ factor primo con $m$:
       = \begin{pmatrix} 8 & -4 \\ -6 & 10 \end{pmatrix}
       \equiv \begin{pmatrix} 8 & 23 \\ 21 & 10 \end{pmatrix} \pmodulo{27}.
     \]
-  \item $26 = 2 \cdot 13$ y $14$ son pares, así que $\mcd(14, 26) = 2$. Como se vio en el
+  \item $26 = 2 \cdot 13$ y $14 = 2 \cdot 7$ sólo comparten el factor primo $2$, así que
+    $\mcd(14, 26) = 2$. Como se vio en el
     punto~1.1, $14x - 26q$ es par para todo $x$ y todo $q$, y nunca vale $1$: $14$ no tiene
-    inverso módulo $26$, y por el Teorema~\ref{teo:invertibilidad} $K$ no es invertible
+    inverso módulo $26$, y, por el Teorema~\ref{teo:invertibilidad}, $K$ no es invertible
     módulo $26$.
 \end{itemize}
 
@@ -316,7 +325,7 @@ si $t \equiv 0$ las dos componentes se anulan. Entonces
   \equiv 12\,y \pmodulo{27},
 \]
 y el núcleo de $S$ es $\{(12y, y) : y \in \Zn{27}\}$, con $27$ vectores. Para $y = 25$ da
-$x = 300 = 11 \cdot 27 + 3 \equiv 3$, que es $P_b$. Como $S P \equiv S P'$ si y solo si
+$x = 300 = 11 \cdot 27 + 3 \equiv 3$, que es $P_b$. Como $S P \equiv S P'$ si y sólo si
 $S(P - P') \equiv 0$, cada bloque cifrado proviene de exactamente $27$ bloques de texto: de
 los $27^2 = 729$ bloques posibles sólo aparecen $729 / 27 = 27$ cifrados distintos.
 
@@ -387,17 +396,19 @@ que $23 \cdot 22 = 506 \equiv 20$. Reducir antes o después de multiplicar da la
 \paragraph{Cómo se vería un error de signo.}
 Hay dos errores comunes que la planilla no comete:
 \begin{itemize}
-  \item El operador \texttt{\%} de C, Java o JavaScript trunca hacia cero: \texttt{-7 \% 27}
+  \item El operador \texttt{\%} de C, Java o JavaScript da el resto de la división truncada
+    hacia cero, con el signo del dividendo: \texttt{-7 \% 27}
     da $-7$, no $20$. Además, $(-7x) \,\texttt{\%}\, 27$ es negativo o cero para todo
     $x \geq 1$ y nunca vale $1$, así que una búsqueda del inverso como la de la celda F9 no
     lo encontraría, y la clave parecería no invertible.
   \item Ignorar el signo e invertir $7$ en lugar de $-7$: $7^{-1} \equiv 4$ (porque
     $7 \cdot 4 = 28 \equiv 1$), y $4 \adj(N) \equiv
-    \begin{psmallmatrix}16&7\\15&8\end{psmallmatrix} = -N^{-1} \pmodulo{27}$. La
+    \begin{psmallmatrix}16&7\\15&8\end{psmallmatrix} \equiv -N^{-1} \pmodulo{27}$. La
     comprobación falla, porque
     $N \cdot \begin{psmallmatrix}16&7\\15&8\end{psmallmatrix} \equiv
-    \begin{psmallmatrix}26&0\\0&26\end{psmallmatrix} = -I$, y al descifrar cada letra de
-    valor $p$ vuelve como $27 - p$: la \texttt{S} ($19$) vuelve como \texttt{I} ($8$).
+    \begin{psmallmatrix}26&0\\0&26\end{psmallmatrix} \equiv -I$, y al descifrar cada letra
+    de valor $p \neq 0$ vuelve como $27 - p$ (la \texttt{A} no cambia): la \texttt{S} ($19$)
+    vuelve como \texttt{I} ($8$).
 \end{itemize}
 
 % ---------------------------------------------------------------
@@ -419,8 +430,10 @@ calculó $\det(M) = 7$, $7^{-1} \equiv 4$ y la inversa modular con la adjunta, y
 \texttt{MINVERSE} ``calcula $M^{-1}_{\text{real}} = \adj(M)/7$ en punto flotante, arrojando
 decimales aproximados (ej.\ $4/7 \approx 0.571428\ldots$) incompatibles con índices
 discretos de $\Zn{27}$''. No llegó a ejecutar la inversión decimal: la calculadora es sólo
-de $2 \times 2$, y la IA presentó el caso como una ``extensión teórica''. Por eso el grupo
-ejecutó la inversión con \texttt{numpy.linalg.inv}, la otra función que nombra la consigna.
+de $2 \times 2$, y la IA presentó el caso como una ``extensión teórica''. Por eso la
+inversión con \texttt{numpy.linalg.inv}, la otra función que nombra la consigna, la ejecutó
+Claude durante la auditoría de la planilla (conversación N.\textsuperscript{o}~3 del Anexo),
+y el grupo verificó la salida con el cálculo exacto que sigue.
 
 \paragraph{Cálculo exacto.}
 $\det(M) = 2\,(5 \cdot 1 - 1 \cdot 1) - 1\,(1 \cdot 1 - 1 \cdot 0) + 0 = 8 - 1 = 7$, así
@@ -487,7 +500,7 @@ C = [15 18 10]
   \item En $\Zn{27}$, dividir por $7$ significa multiplicar por $7^{-1} = 4$. El decimal
     $1/7 = 0{,}142857\ldots$ no es congruente con ningún entero: la congruencia
     $a \equiv b \pmodulo{27}$ sólo tiene sentido entre enteros ($27 \mid a - b$). Para usar
-    la matriz en el cifrado hay que redondearla, y el redondeo no produce un error chico:
+    la matriz en el descifrado hay que redondearla, y el redondeo no produce un error chico:
     $4/7 \approx 0{,}57$ pasa a ser $1$ cuando el valor correcto es $4 \cdot 4 = 16$, y
     $-1/7 \bmod 27 \approx 26{,}86$ pasa a ser $27 \equiv 0$ en lugar de $23$. La matriz
     redondeada $X$ ni siquiera es invertible ($\det X = 0$), y
@@ -531,8 +544,9 @@ hay nada que redondear.
 % ---------------------------------------------------------------
 \paragraph{Conclusión del módulo.}
 La calculadora aplica bien el criterio $\mcd(\det(K), m) = 1$, rechaza la matriz singular
-sin errores de fórmula y normaliza los residuos negativos, y en los cuatro casos el
-comportamiento coincide con lo que predice la teoría. Tiene dos debilidades: cifra con
-claves no invertibles sin advertirlo, y en $\Zn{26}$ usa un alfabeto equivocado
-(Hallazgo~2). Además, las hojas de informe que escribió la IA incluyen valores que la
+sin errores de fórmula y normaliza los residuos negativos: en los Casos A, B y C (el D no
+entra en una herramienta de $2 \times 2$), el diagnóstico de la clave coincide con lo que
+predice la teoría. Tiene dos debilidades: con claves no invertibles sigue cifrando, sin
+ninguna advertencia junto al cifrado, y en $\Zn{26}$ usa un alfabeto equivocado
+(Hallazgo~2), así que su criptograma del Caso A con $m = 26$ no es el correcto. Además, las hojas de informe que escribió la IA incluyen valores que la
 calculadora no produce (Hallazgo~3).

@@ -62,7 +62,7 @@ repetidamente hasta obtener resto $0$, y el último resto no nulo es el mcd. Por
 Si $a$ y $n$ son enteros no ambos nulos, existen enteros $s$ y $t$ tales que
 \[ a\,s + n\,t = \mcd(a, n). \]
 Además, $\mcd(a,n)$ es el menor entero positivo que puede escribirse como $a s + n t$. En
-particular, $1$ puede escribirse de esa forma si y solo si $\mcd(a,n) = 1$.
+particular, $1$ puede escribirse de esa forma si y sólo si $\mcd(a,n) = 1$.
 \end{teorema}
 
 Los coeficientes $s$ y $t$ se obtienen recorriendo el algoritmo de Euclides hacia atrás
@@ -85,7 +85,7 @@ $a\,x \equiv 1 \pmodulo{n}$. Ese $x$ es único y se denota $a^{-1}$.
 \end{definicion}
 
 \begin{lema}\label{lema:inverso}
-Un entero $a$ es invertible módulo $n$ si y solo si $\mcd(a, n) = 1$.
+Un entero $a$ es invertible módulo $n$ si y sólo si $\mcd(a, n) = 1$.
 \end{lema}
 
 \begin{proof}
@@ -104,7 +104,7 @@ En cambio, $14$ no tiene inverso módulo $26$, como se ve a continuación.
 
 % ---------------------------------------------------------------
 \paragraph{Si \texorpdfstring{$a$}{a} y \texorpdfstring{$n$}{n} son pares, no hay inverso ni descifrado.}
-Que $a$ y $n$ sean pares significa que comparten el factor $2$, es decir, que
+Que $a$ y $n$ sean pares significa que comparten el factor $2$; en particular,
 $\mcd(a, n) \geq 2$. En ese caso, para cualquier $x$:
 \begin{itemize}[nosep]
   \item $a\,x$ es par, porque $a$ es par;
@@ -117,7 +117,7 @@ módulo $n$. Con $a = 14$ y $n = 26$, los restos de $14x$ son siempre pares, y t
 congruente con $1$ módulo $26$ es de la forma $26k + 1$, que es impar. Por ejemplo,
 $14 \cdot 2 = 28 = 1 \cdot 26 + 2$ deja resto $2$ y no $1$ (en cambio, módulo $27$ sí:
 $28 = 1 \cdot 27 + 1$). El mismo razonamiento vale para cualquier factor común $g > 1$: el
-resto es siempre múltiplo de $g$, que es la parte ($\Rightarrow$) del
+resto es siempre múltiplo de $g$, que es la contrarrecíproca de la parte ($\Rightarrow$) del
 Lema~\ref{lema:inverso}.
 
 Sin inverso no hay descifrado. Si cada letra se cifra multiplicándola por $14$ módulo $26$
@@ -234,7 +234,7 @@ La Tabla~\ref{tab:inversos} reúne los inversos de $\Zn{26}$ y $\Zn{27}$.
 \paragraph{Determinante.}
 El determinante es un número asociado a una matriz cuadrada, que se escribe $\det(A)$ o
 $|A|$. Es el que decide si la matriz tiene inversa: con coeficientes reales, $A$ es invertible
-si y solo si $\det(A) \neq 0$, y en $\Zn{n}$ si y solo si $\mcd(\det(A), n) = 1$, que es el
+si y sólo si $\det(A) \neq 0$, y en $\Zn{n}$ si y sólo si $\mcd(\det(A), n) = 1$, que es el
 teorema de este punto.
 
 \begin{definicion}
@@ -304,8 +304,8 @@ La regla de Sarrus sólo vale para matrices de $3 \times 3$.
 
 \medskip\noindent
 \textbf{Matriz \texorpdfstring{$4 \times 4$}{4x4}: desarrollo de Laplace.} Se desarrolla
-por la fila o columna con más ceros, porque cada cero anula un término, y cada cofactor es un
-determinante de $3 \times 3$ que se calcula con Sarrus. Por ejemplo, la columna~1 de la
+por la fila o columna con más ceros, porque cada cero anula un término, y cada cofactor es,
+salvo el signo, un determinante de $3 \times 3$ que se calcula con Sarrus. Por ejemplo, la columna~1 de la
 siguiente matriz tiene dos ceros:
 \[
   \begin{vmatrix}
@@ -391,10 +391,15 @@ Con esa definición vale
 La entrada $(i,i)$ de $K \cdot \adj(K)$ es el desarrollo de Laplace de $\det(K)$ por la
 fila $i$. La entrada $(i,j)$ con $i \neq j$ es el desarrollo del determinante de la matriz que
 se obtiene al reemplazar la fila $j$ de $K$ por la fila $i$; esa matriz tiene dos filas
-iguales, así que su determinante es $0$.
+iguales, así que su determinante es $0$. Para $\adj(K) \cdot K$ se razona igual por columnas:
+la entrada $(i,i)$ es el desarrollo de $\det(K)$ por la columna $i$, y la entrada $(i,j)$ con
+$i \neq j$ es el desarrollo por la columna $i$ de la matriz que se obtiene al reemplazar la
+columna $i$ de $K$ por la columna $j$, que tiene dos columnas iguales.
 
-Esta identidad y la propiedad $\det(AB) = \det(A)\det(B)$ sólo usan sumas y productos de
-enteros. Por eso valen en $\Z$ y, al reducir, también módulo $n$. Por ejemplo, con
+Esta identidad y la propiedad $\det(AB) = \det(A)\det(B)$ valen para matrices reales y, en
+particular, para matrices de entradas enteras, donde son igualdades entre enteros. Como las
+dos se calculan sólo con sumas y productos de entradas, al reducir módulo $n$ siguen valiendo
+(Lema~\ref{lema:compatibilidad}). Por ejemplo, con
 $M = \begin{psmallmatrix} 3 & 5 \\ 2 & 7 \end{psmallmatrix}$:
 \[
   M \cdot \adj(M) =
@@ -425,7 +430,7 @@ congruencias se conservan.
 Sean $n \geq 2$ y $K \in \Zn{n}^{m \times m}$. Existe una matriz
 $K^{-1} \in \Zn{n}^{m \times m}$ con
 \[ K \cdot K^{-1} \equiv K^{-1} \cdot K \equiv I \pmodulo{n} \]
-si y solo si $\mcd(\det(K), n) = 1$. En ese caso,
+si y sólo si $\mcd(\det(K), n) = 1$. En ese caso,
 \[ K^{-1} \equiv \det(K)^{-1} \cdot \adj(K) \pmodulo{n}. \]
 \end{teorema}
 
@@ -494,9 +499,9 @@ Cada identidad resuelve una mitad del problema:
 La identidad matricial reduce la pregunta \emph{\textquestiondown tiene inversa la matriz $K$?} a la pregunta
 \emph{\textquestiondown tiene inverso el número $\det(K)$?}, y la identidad de Bézout responde esa segunda
 pregunta: sí, exactamente cuando $\mcd(\det(K), n) = 1$. En la dirección ($\Rightarrow$) el
-vínculo se recorre al revés: el determinante convierte la igualdad matricial
-$K L \equiv I$ en la igualdad numérica $d \cdot \det(L) \equiv 1$, que es una combinación de
-Bézout igual a $1$.
+vínculo se recorre al revés: el determinante convierte la congruencia matricial
+$K L \equiv I$ en la congruencia numérica $d \cdot \det(L) \equiv 1$, que equivale a la
+combinación de Bézout $d \cdot \det(L) + n \cdot (-k) = 1$.
 
 Con la matriz $M = \begin{psmallmatrix} 3 & 5 \\ 2 & 7 \end{psmallmatrix}$ de $\Zn{26}$, donde
 $d = 11$, la identidad de Bézout es $11 \cdot (-7) + 26 \cdot 3 = 1$ ($s = -7$, $t = 3$), y
@@ -562,7 +567,7 @@ válida depende también del módulo.
   \item \textbf{Espacio de claves.} Las claves válidas de $m \times m$ forman el grupo
     $\GL_m(\Zn{n})$ de matrices con determinante invertible. Contarlas es el punto 1.2.
   \item \textbf{Sistemas de congruencias lineales.} El sistema $K x \equiv c \pmodulo{n}$
-    tiene solución única para todo $c$ si y solo si $\mcd(\det(K), n) = 1$, y esa solución es
+    tiene solución única para todo $c$ si y sólo si $\mcd(\det(K), n) = 1$, y esa solución es
     $x \equiv K^{-1} c$.
   \item \textbf{Caso $1 \times 1$: inversos de números.} El cifrado afín
     $E(x) = a x + b \pmodulo{26}$ sólo se puede descifrar si $\mcd(a, 26) = 1$. En RSA, la
@@ -581,4 +586,276 @@ independientes y el Teorema Chino del Resto). Analizar críticamente si el tama�
 espacio de claves resultante resiste una búsqueda exhaustiva por fuerza bruta.
 \end{consigna}
 
-\pendiente
+\paragraph{Qué se cuenta.}
+Una matriz $K \in \Zn{n}^{2 \times 2}$ sirve como clave si permite descifrar, es decir, si es
+invertible módulo $n$, y por el Teorema~\ref{teo:invertibilidad} eso ocurre si y sólo si
+$\mcd(\det(K), n) = 1$. El conjunto de esas matrices se llama \emph{grupo lineal general} y se
+escribe $\GL_2(\Zn{n})$. En total hay $n^4$ matrices de $2 \times 2$, porque cada una de las
+cuatro entradas toma $n$ valores: $26^4 = 456\,976$ y $27^4 = 531\,441$. Hay que contar
+cuántas cumplen la condición sin probarlas una por una, en tres pasos:
+\begin{enumerate}[nosep]
+  \item con un módulo primo $p$, se cuentan los pares de columnas linealmente independientes;
+  \item como $26 = 2 \cdot 13$, el Teorema Chino del Resto separa el problema en $\Zn{2}$ y
+        $\Zn{13}$;
+  \item como $27 = 3^3$ no se puede separar, se cuentan las columnas de $\Zn{27}$ mirando sus
+        restos módulo $3$.
+\end{enumerate}
+
+% ---------------------------------------------------------------
+\paragraph{Paso 1: módulo primo y columnas linealmente independientes.}
+Sea $p$ primo. Dos vectores $u, v \in \Zn{p}^2$ son \emph{linealmente independientes} si
+la única combinación con $\alpha u + \beta v = 0$ es $\alpha = \beta = 0$. Como en $\Zn{p}$
+todo elemento no nulo es invertible, eso equivale a que $u \neq 0$ y $v$ no sea múltiplo de
+$u$, o sea, a que $v \neq \lambda u$ para todo $\lambda \in \Zn{p}$: si $\beta \neq 0$, de
+$\alpha u + \beta v = 0$ sale $v = -\beta^{-1}\alpha\, u$, y si $\beta = 0$, $\alpha u = 0$
+con $u \neq 0$ obliga a $\alpha = 0$.
+
+\begin{lema}\label{lema:columnas}
+Sean $p$ primo y $K = \begin{psmallmatrix} a & b \\ c & d \end{psmallmatrix}$, con columnas
+$u = (a, c)^{\mathsf T}$ y $v = (b, d)^{\mathsf T}$ en $\Zn{p}$. Entonces
+$\det(K) \not\equiv 0 \pmodulo{p}$ si y sólo si $u$ y $v$ son linealmente independientes.
+\end{lema}
+
+\begin{proof}
+Si $u = 0$, $\det(K) = 0 \cdot d - b \cdot 0 = 0$. Si $v = \lambda u$, entonces
+$\det(K) = a (\lambda c) - (\lambda a) c = 0$. Recíprocamente, supongamos que
+$\det(K) \equiv 0$ y $u \neq 0$. Si $a \not\equiv 0$, como $p$ es primo vale
+$\mcd(a, p) = 1$, y $a$ tiene inverso (Lema~\ref{lema:inverso}). Con $\lambda = b\,a^{-1}$
+vale $b \equiv \lambda a$, y de $a d \equiv b c = \lambda a c$, multiplicando por $a^{-1}$,
+sale $d \equiv \lambda c$: entonces $v \equiv \lambda u$. Si $a \equiv 0$, tiene que ser
+$c \not\equiv 0$, y con $\lambda = d\,c^{-1}$ vale $d \equiv \lambda c$; además
+$\det(K) = -b c \equiv 0$ da $b \equiv 0 = \lambda a$. En los dos casos $v$ es múltiplo de $u$.
+\end{proof}
+
+Por el lema, contar las matrices invertibles es contar pares de columnas independientes, y
+eso se hace con la regla del producto:
+\begin{itemize}[nosep]
+  \item \textbf{Primera columna.} Cualquier vector no nulo: $p^2 - 1$ opciones.
+  \item \textbf{Segunda columna.} Cualquier vector que no sea múltiplo de $u$. Los múltiplos
+        $\lambda u$, con $\lambda = 0, 1, \dots, p - 1$, son $p$ vectores distintos: si
+        $\lambda u = \mu u$, entonces $(\lambda - \mu) u = 0$, y como alguna coordenada de
+        $u$ es invertible, $\lambda = \mu$. Quedan $p^2 - p$ opciones.
+\end{itemize}
+\[
+  \lvert \GL_2(\Zn{p}) \rvert = (p^2 - 1)(p^2 - p).
+\]
+Para los primos que dividen a $26$ o a $27$:
+\[
+  \lvert \GL_2(\Zn{2}) \rvert = 3 \cdot 2 = 6, \qquad
+  \lvert \GL_2(\Zn{3}) \rvert = 8 \cdot 6 = 48, \qquad
+  \lvert \GL_2(\Zn{13}) \rvert = 168 \cdot 156 = 26\,208 .
+\]
+En $\Zn{2}$ se pueden listar. De las $2^4 = 16$ matrices, las invertibles son
+\[
+  \begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix},\quad
+  \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix},\quad
+  \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix},\quad
+  \begin{pmatrix} 1 & 0 \\ 1 & 1 \end{pmatrix},\quad
+  \begin{pmatrix} 0 & 1 \\ 1 & 1 \end{pmatrix},\quad
+  \begin{pmatrix} 1 & 1 \\ 1 & 0 \end{pmatrix}.
+\]
+
+% ---------------------------------------------------------------
+\paragraph{Paso 2: \texorpdfstring{$\Zn{26}$}{Z26} con el Teorema Chino del Resto.}
+
+\begin{teorema}[Teorema Chino del Resto]\label{teo:chino}
+Sean $a, b \geq 2$ con $\mcd(a, b) = 1$. La función
+\[
+  \Zn{ab} \to \Zn{a} \times \Zn{b}, \qquad
+  x \mapsto (x \ \text{mód}\ a,\ x \ \text{mód}\ b)
+\]
+es biyectiva, y lleva sumas y productos a sumas y productos coordenada a coordenada.
+\end{teorema}
+
+\begin{proof}
+Es inyectiva: si $x$ y $x'$ dan los mismos restos, $a \mid x - x'$ y $b \mid x - x'$. Por la
+identidad de Bézout (Teorema~\ref{teo:bezout}) hay enteros $s$ y $t$ con $a s + b t = 1$, y
+entonces $x - x' = a s (x - x') + b t (x - x')$. El primer término es múltiplo de $ab$ porque
+$b \mid x - x'$, y el segundo porque $a \mid x - x'$. Luego $ab \mid x - x'$, y como $x$ y
+$x'$ están entre $0$ y $ab - 1$, son iguales. Los dos conjuntos tienen $ab$ elementos, así que
+una función inyectiva entre ellos también es suryectiva. Lo de las sumas y los productos es el
+Lema~\ref{lema:compatibilidad}: el resto de una suma o de un producto se calcula con los
+restos.
+\end{proof}
+
+Para $26 = 2 \cdot 13$, cada $x \in \Zn{26}$ corresponde a un único par de restos
+$(x \ \text{mód}\ 2,\ x \ \text{mód}\ 13)$. Como $2 \cdot 7 - 13 = 1$, el $13$ corresponde a
+$(1, 0)$ y el $14$ a $(0, 1)$, así que el número con restos $(r, s)$ es
+$x \equiv 13\,r + 14\,s \pmodulo{26}$. Por ejemplo, el determinante $14$ de la clave del
+Módulo~2 corresponde a $(0, 1)$: es par.
+
+Aplicada a cada entrada, la correspondencia lleva cada matriz $K$ de $\Zn{26}$ a un par de
+matrices $(K_2, K_{13})$, con $K_2 = K \ \text{mód}\ 2$ y $K_{13} = K \ \text{mód}\ 13$. Como
+las cuatro entradas se eligen por separado, es una biyección entre las $26^4$ matrices de
+$\Zn{26}$ y los $2^4 \cdot 13^4$ pares. Además, por el Lema~\ref{lema:compatibilidad},
+$\det(K_2) \equiv \det(K) \pmodulo{2}$ y $\det(K_{13}) \equiv \det(K) \pmodulo{13}$. Como los
+únicos primos que dividen a $26$ son $2$ y $13$,
+\[
+  \mcd(\det K, 26) = 1
+  \iff 2 \nmid \det K \ \text{y}\ 13 \nmid \det K
+  \iff K_2 \in \GL_2(\Zn{2}) \ \text{y}\ K_{13} \in \GL_2(\Zn{13}).
+\]
+Las claves válidas de $\Zn{26}$ se corresponden exactamente con los pares formados por una
+clave de $\Zn{2}$ y una de $\Zn{13}$, y por la regla del producto
+\[
+  \lvert \GL_2(\Zn{26}) \rvert
+  = \lvert \GL_2(\Zn{2}) \rvert \cdot \lvert \GL_2(\Zn{13}) \rvert
+  = 6 \cdot 26\,208 = 157\,248 .
+\]
+Con la clave del Módulo~2, $K = \begin{psmallmatrix} 5 & 2 \\ 3 & 4 \end{psmallmatrix}$, la
+parte $K_{13} = K$ tiene determinante $14 \equiv 1 \pmodulo{13}$ y es invertible, pero
+$K_2 = \begin{psmallmatrix} 1 & 0 \\ 1 & 0 \end{psmallmatrix}$ tiene la segunda columna nula.
+La clave falla sólo por el factor $2$, como dice $\mcd(14, 26) = 2$.
+
+% ---------------------------------------------------------------
+\paragraph{Paso 3: \texorpdfstring{$\Zn{27}$}{Z27} con columnas independientes módulo 3.}
+$27 = 3^3$ no se puede escribir como producto de dos factores coprimos mayores que $1$
+($27 = 3 \cdot 9$, pero $\mcd(3, 9) = 3$), así que el Teorema Chino del Resto no lo separa.
+Tampoco se puede aplicar el Lema~\ref{lema:columnas} directamente en $\Zn{27}$, porque $27$ no
+es primo: $u = (1, 0)^{\mathsf T}$ y $v = (0, 3)^{\mathsf T}$ no son múltiplos uno del otro,
+pero $\begin{psmallmatrix} 1 & 0 \\ 0 & 3 \end{psmallmatrix}$ tiene determinante $3$ y no es
+invertible.
+
+La condición, en cambio, sólo depende de los restos módulo $3$. El único primo que divide a
+$27$ es $3$, así que, con $K_3 = K \ \text{mód}\ 3$,
+\[
+  \mcd(\det K, 27) = 1 \iff 3 \nmid \det K \iff \det(K_3) \not\equiv 0 \pmodulo{3},
+\]
+y por el Lema~\ref{lema:columnas} con $p = 3$, eso pasa si y sólo si las columnas de $K_3$ son
+linealmente independientes en $\Zn{3}^2$. En el ejemplo, $v = (0, 3)^{\mathsf T}$ se reduce a
+$(0, 0)^{\mathsf T}$, que es múltiplo de $u$.
+
+Para contar columnas de $\Zn{27}^2$, que tiene $27^2 = 729$ vectores, hace falta saber cuántos
+tienen el mismo resto. Cada $r \in \{0, 1, 2\}$ es el resto de $9$ números de $\Zn{27}$
+($r, r + 3, \dots, r + 24$), así que cada vector de $\Zn{3}^2$ es el resto de $9^2 = 81$
+vectores de $\Zn{27}^2$.
+\begin{itemize}[nosep]
+  \item \textbf{Primera columna.} Su resto módulo $3$ no puede ser $(0, 0)$, o sea, sus dos
+        coordenadas no pueden ser múltiplos de $3$ a la vez: $729 - 81 = 648$ opciones.
+  \item \textbf{Segunda columna.} Su resto no puede ser ninguno de los $3$ múltiplos del resto
+        de la primera: $729 - 3 \cdot 81 = 486$ opciones.
+\end{itemize}
+\[
+  \lvert \GL_2(\Zn{27}) \rvert = 648 \cdot 486 = 314\,928 .
+\]
+Es lo mismo que elegir una clave de $\Zn{3}$ ($48$ opciones) y después, para cada una de las
+cuatro entradas, uno de los $9$ números de $\Zn{27}$ con ese resto:
+$48 \cdot 9^4 = 48 \cdot 6561 = 314\,928$.
+
+% ---------------------------------------------------------------
+\paragraph{Fórmula general.}
+Las dos cuentas son casos de una misma fórmula. El Teorema Chino del Resto separa $n$ en
+potencias de primos distintos, y cada potencia $p^k$ aporta, como en el Paso~3,
+$(p^2 - 1)(p^2 - p) \cdot p^{4(k-1)}
+ = p^{4k} \bigl(1 - \tfrac{1}{p}\bigr)\bigl(1 - \tfrac{1}{p^2}\bigr)$ claves. Entonces
+\[
+  \lvert \GL_2(\Zn{n}) \rvert
+  = n^4 \prod_{p \,\mid\, n} \Bigl(1 - \frac{1}{p}\Bigr)\Bigl(1 - \frac{1}{p^2}\Bigr),
+\]
+donde el producto recorre los primos que dividen a $n$. Con $n = 27$ da
+$531\,441 \cdot \frac{2}{3} \cdot \frac{8}{9} = 314\,928$, y con $n = 26$,
+$456\,976 \cdot \frac{1}{2} \cdot \frac{3}{4} \cdot \frac{12}{13} \cdot \frac{168}{169}
+ = 157\,248$. La Tabla~\ref{tab:espacio-claves} compara los dos módulos, y agrega $\Zn{29}$,
+que es primo.
+
+\begin{table}[h]
+  \centering
+  \caption{Espacio de claves de $2 \times 2$ según el módulo.}
+  \label{tab:espacio-claves}
+  \small
+  \begin{tabular}{l r r r}
+    \toprule
+                                                    & $\Zn{26}$    & $\Zn{27}$    & $\Zn{29}$ \\
+    \midrule
+    Matrices de $2 \times 2$ ($n^4$)                & $456\,976$   & $531\,441$   & $707\,281$ \\
+    Claves válidas, $\lvert \GL_2(\Zn{n}) \rvert$   & $157\,248$   & $314\,928$   & $682\,080$ \\
+    Proporción de claves válidas                    & $34{,}4\%$ & $59{,}3\%$ & $96{,}4\%$ \\
+    Tamaño en bits ($\log_2$ de la cantidad de claves)         & $17{,}3$     & $18{,}3$     & $19{,}4$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+$\Zn{27}$ tiene sólo un $16\%$ más de matrices que $\Zn{26}$, pero casi exactamente el doble
+de claves válidas. La diferencia la hace el factor $2$ de $26$: módulo $2$ son invertibles
+sólo $6$ de las $16$ matrices ($37{,}5\%$), mientras que módulo $3$ lo son $48$ de $81$
+($59{,}3\%$) y módulo $13$, $26\,208$ de $28\,561$ ($91{,}8\%$). En $\Zn{26}$ una clave
+tiene que pasar los filtros del $2$ y del $13$: $0{,}375 \cdot 0{,}918 \approx 0{,}344$. Con un
+módulo primo como $29$ casi todas las matrices sirven.
+
+% ---------------------------------------------------------------
+\paragraph{Verificación con un programa.}
+El siguiente programa recorre las $26^4$ y $27^4$ matrices y cuenta las que tienen
+$\mcd(\det K, n) = 1$. Después hace una búsqueda exhaustiva en $\Zn{27}$ con el Caso~A del
+Módulo~3: prueba todas las claves válidas y se queda con las que cifran \texttt{SEGURIDADX}
+como \texttt{VSRUYFOJJX}. Se corrió con Python 3.15 en una notebook (Apple M2 Pro).
+\begin{verbatim}
+from itertools import product
+from math import gcd
+from time import perf_counter
+
+def claves(n):
+    """Todas las matrices (a b; c d) de Z_n con mcd(det, n) = 1."""
+    return [(a, b, c, d) for a, b, c, d in product(range(n), repeat=4)
+            if gcd((a*d - b*c) % n, n) == 1]
+
+print("|GL2(Z26)| =", len(claves(26)))
+print("|GL2(Z27)| =", len(claves(27)))
+
+# Fuerza bruta sobre el Caso A: SEGURIDADX -> VSRUYFOJJX en Z27
+P = [(19, 4), (6, 21), (18, 8), (3, 0), (3, 24)]     # SE GU RI DA DX
+C = [(22, 19), (18, 21), (25, 5), (15, 9), (9, 24)]  # VS RU YF OJ JX
+inicio = perf_counter()
+halladas = [(a, b, c, d) for a, b, c, d in claves(27)
+            if all(((a*x + b*y) % 27, (c*x + d*y) % 27) == z
+                   for (x, y), z in zip(P, C))]
+print("claves que cifran SEGURIDADX como VSRUYFOJJX:", halladas)
+print("tiempo: %.2f s" % (perf_counter() - inicio))
+\end{verbatim}
+La salida fue:
+\begin{verbatim}
+|GL2(Z26)| = 157248
+|GL2(Z27)| = 314928
+claves que cifran SEGURIDADX como VSRUYFOJJX: [(5, 2, 3, 4)]
+tiempo: 0.18 s
+\end{verbatim}
+Los dos conteos coinciden con los Pasos~2 y~3, y la búsqueda encuentra una sola clave, la del
+Módulo~2.
+
+% ---------------------------------------------------------------
+\paragraph{\textquestiondown Resiste una búsqueda exhaustiva?}
+No. Una búsqueda exhaustiva prueba todas las claves hasta encontrar la que descifra el
+mensaje. Con $157\,248$ claves en $\Zn{26}$ y $314\,928$ en $\Zn{27}$, entre $2^{17}$ y $2^{19}$,
+el programa anterior recorre todo $\GL_2(\Zn{27})$ en $0{,}18$ segundos. Para comparar, AES-128,
+un cifrado actual, tiene $2^{128} \approx 3{,}4 \cdot 10^{38}$ claves. Además:
+\begin{itemize}
+  \item \textbf{Sin texto plano conocido también funciona.} El programa reconoce la clave
+    porque conoce \texttt{SEGURIDADX}. Sin ese dato, se descifra con cada clave y se elige la
+    que da un texto con las frecuencias de letras del español. La cantidad de pruebas no
+    aumenta, y hasta puede ser mucho menor: la primera letra de cada bloque descifrado depende sólo de
+    la primera fila de $K^{-1}$, y la segunda letra, sólo de la segunda fila. Si se buscan las
+    filas por separado, con $27^2 = 729$ candidatas cada una, alcanzan $2 \cdot 729 = 1458$
+    pruebas en lugar de $314\,928$.
+  \item \textbf{Una matriz más grande no lo arregla.} Con matrices de $3 \times 3$ en
+    $\Zn{26}$, como en el Módulo~4, la misma cuenta por columnas da
+    $\lvert \GL_3(\Zn{p}) \rvert = (p^3 - 1)(p^3 - p)(p^3 - p^2)$, y con el Teorema Chino del
+    Resto,
+    $\lvert \GL_3(\Zn{26}) \rvert = 168 \cdot 9\,726\,417\,792 \approx 1{,}6 \cdot 10^{12}$
+    claves ($2^{40{,}6}$), unos diez millones de veces más que con $2 \times 2$. Al ritmo del
+    programa, recorrerlas llevaría más de diez días. Pero en el Módulo~4 la clave se obtuvo
+    con doce letras conocidas y una inversión de matriz, sin probar ninguna clave. Como el
+    cifrado es lineal ($C \equiv K P$), con texto plano conocido se despeja
+    $K \equiv C P^{-1}$ con unas pocas operaciones, mientras que la cantidad de claves crece
+    como $n^{m^2}$.
+  \item \textbf{No todas las claves válidas son buenas.} La identidad está en
+    $\GL_2(\Zn{n})$ y deja el texto igual. Las matrices diagonales multiplican cada letra por
+    un número fijo según su posición en el bloque, sin mezclar letras, y se rompen con un
+    análisis de frecuencias. Contar las claves válidas sobreestima la seguridad.
+\end{itemize}
+
+\paragraph{Conclusión.}
+$\Zn{27}$ tiene $314\,928$ claves válidas de $2 \times 2$ y $\Zn{26}$, $157\,248$: en
+$\Zn{26}$ sólo sirve un tercio de las matrices, sobre todo por el factor $2$. En los dos casos
+el espacio de claves es demasiado chico para resistir una búsqueda exhaustiva, que termina en
+una fracción de segundo. Y aunque se agrande la matriz, el problema del cifrado de Hill no es
+el tamaño del espacio de claves sino la linealidad, que permite despejar la clave con pocas
+letras de texto conocido.

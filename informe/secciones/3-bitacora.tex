@@ -8,31 +8,98 @@
 En esta sección se documentan los errores matemáticos, omisiones de hipótesis y fallos de
 cálculo cometidos por los modelos de IA durante la resolución del trabajo, junto con la
 forma en que fueron detectados y corregidos mediante la teoría de la materia. Las
-conversaciones completas se encuentran en el Anexo (Sección~\ref{sec:anexo}).
+conversaciones se encuentran en el Anexo (Sección~\ref{sec:anexo}). El Hallazgo~1 registra el
+experimento del punto 2.3, en el que el modelo no cometió el error esperado; los otros tres
+son errores de los modelos.
 
 % ---------------------------------------------------------------
-\subsection{Hallazgo 1: alfabeto asumido sin la letra Ñ (experimento 2.3)}
+\subsection{Hallazgo 1: experimento 2.3, el modelo dedujo la Ñ del módulo 27}
+\label{hallazgo:experimento23}
 
 \noindent
 \begin{tabularx}{\textwidth}{@{}>{\bfseries}l X@{}}
-  Modelo y fecha       & \pendiente[completar] \\
+  Modelo y fecha       & Claude Opus 5.5 (Claude Code), 18/12/2026 \\
   Punto de la consigna & 2.3 (contraste del cifrado de \texttt{"DATO"}) \\
-  Conversación         & Anexo, conversación N.\textsuperscript{o} \pendiente[completar] \\
-  Prompt utilizado     & \pendiente[completar] \\
+  Conversación         & Anexo, conversación N.\textsuperscript{o}~6, abierta para el
+                         experimento, sin el enunciado ni el repositorio \\
+  Prompt utilizado     & ``Me ayudas a resolver esta consigna? Cifrado manual por bloques:
+                         Cifrar analíticamente la palabra "DATO" agrupándola en dos vectores
+                         columna de dimensión 2 x 1 en 7, dejando asentadas todas las
+                         operaciones matriciales y reducciones modulares intermedias. Utiliza
+                         solo el contexto de este chat'' y, después, ``Esta es la matriz
+                         clave:'', con una captura de la clave asignada \\
 \end{tabularx}
 
-\begin{respuestaIA}{\pendiente[modelo]}
-\pendiente[Copiar textual la respuesta del modelo o insertar una captura]
+\begin{respuestaIA}{Claude}
+\textbf{Primera respuesta (18/12, 16:13).} ``\,`en 7': lo leí como $\Zn{27}$, que sería el
+alfabeto español de 27 letras con la Ñ. Probablemente el subíndice se perdió al copiar''.
+Como la consigna no traía la clave, eligió
+$\begin{psmallmatrix} 2 & 3 \\ 1 & 4 \end{psmallmatrix}$, con determinante $5$ y $\mcd(5, 27) = 1$,
+cifró ``DATO $\to$ GDEZ'' y lo comprobó descifrando.
+
+\smallskip
+\noindent\textbf{Con la clave asignada (18/12, 16:16).} ``Con la clave K = (5 2; 3 4), DATO
+se cifra como OJVM. Lo comprobé descifrando y vuelve a dar DATO. Esta clave también confirma
+que `en 7' era $\Zn{27}$. En $\Zn{26}$ no funcionaría: el determinante es 14 y
+mcd(14, 26) = 2, así que K no tendría inversa y no se podría descifrar''.
 \end{respuestaIA}
 
-\paragraph{Alfabeto que asumió el modelo.} \pendiente
+\paragraph{Alfabeto que asumió el modelo.}
+El de la Tabla~\ref{tab:alfabeto27}: $27$ símbolos, con \texttt{Ñ} $= 14$, y aritmética
+módulo $27$. No lo sacó de la letra \texttt{Ñ}, que el prompt no nombra, sino del módulo:
+reconstruyó $\Zn{27}$ a partir del ``7'' que quedó al copiar y asoció $27$ símbolos con el
+alfabeto español.
 
-\paragraph{Error detectado.} \pendiente
+\paragraph{Error detectado.}
+Ninguno. Con la clave que eligió obtuvo \texttt{GDEZ} y con la asignada, \texttt{OJVM}, igual
+que en 2.1. Que usara una clave propia en la primera respuesta no es un error: lo aclaró y
+pidió la del trabajo para rehacer la cuenta. El experimento no produjo el criptograma
+indescifrable que anticipa la consigna.
 
-\paragraph{Cómo lo detectamos.} \pendiente
+\paragraph{Cómo lo verificamos.}
+Revisamos las dos respuestas paso a paso: los productos matriciales, las reducciones módulo
+$27$, las dos inversas ($\begin{psmallmatrix} 17 & 21 \\ 16 & 22 \end{psmallmatrix}$ para su clave y la
+$K^{-1}$ de 2.2 para la asignada) y los descifrados. Todas las cuentas son correctas.
 
 \begin{correccion}
-\pendiente[Por qué el resultado es matemáticamente indescifrable en $\Zn{27}$ y cuál es el cálculo correcto]
+Si el modelo hubiera usado las $26$ letras de la A a la Z, que no tienen \texttt{Ñ}, las
+letras desde la \texttt{O} valdrían uno menos que en la Tabla~\ref{tab:alfabeto27}:
+\texttt{D} $= 3$, \texttt{A} $= 0$, \texttt{T} $= 19$ y \texttt{O} $= 14$. Con la clave
+asignada $K = \begin{psmallmatrix} 5 & 2 \\ 3 & 4 \end{psmallmatrix}$ y módulo $26$,
+\[
+  K \begin{pmatrix} 3 \\ 0 \end{pmatrix} = \begin{pmatrix} 15 \\ 9 \end{pmatrix},
+  \qquad
+  K \begin{pmatrix} 19 \\ 14 \end{pmatrix} = \begin{pmatrix} 123 \\ 113 \end{pmatrix}
+  \equiv \begin{pmatrix} 19 \\ 9 \end{pmatrix} \pmodulo{26},
+\]
+y en esa tabla el criptograma es \texttt{PJTJ}. Ese resultado no se puede descifrar, por dos
+razones.
+
+\medskip
+\noindent\emph{En $\Zn{26}$ la clave no es invertible.} $\det(K) = 14$ y $\mcd(14, 26) = 2$, así que
+por el Teorema~\ref{teo:invertibilidad} no existe $K^{-1} \pmodulo{26}$. Además, $K$ manda
+bloques distintos al mismo: como
+$K \begin{psmallmatrix} 0 \\ 13 \end{psmallmatrix} = \begin{psmallmatrix} 26 \\ 52 \end{psmallmatrix}
+\equiv \begin{psmallmatrix} 0 \\ 0 \end{psmallmatrix} \pmodulo{26}$, sumar $13$ a la segunda letra de un
+bloque no cambia su cifrado. \texttt{PJTJ} es el cifrado de \texttt{DATO}, pero también de
+\texttt{DATB}, \texttt{DNTO} y \texttt{DNTB}, y nada permite elegir entre los cuatro.
+
+\medskip
+\noindent\emph{El receptor usa otro alfabeto.} Quien recibe el mensaje trabaja con la
+Tabla~\ref{tab:alfabeto27} y con la $K^{-1} \pmodulo{27}$ de 2.2. En esa tabla \texttt{PJTJ}
+es $(16, 9)$, $(20, 9)$, y
+\[
+  K^{-1} \begin{pmatrix} 16 \\ 9 \end{pmatrix} = \begin{pmatrix} 335 \\ 426 \end{pmatrix}
+  \equiv \begin{pmatrix} 11 \\ 21 \end{pmatrix},
+  \qquad
+  K^{-1} \begin{pmatrix} 20 \\ 9 \end{pmatrix} = \begin{pmatrix} 367 \\ 510 \end{pmatrix}
+  \equiv \begin{pmatrix} 16 \\ 24 \end{pmatrix} \pmodulo{27},
+\]
+que se lee \texttt{LUPX} y no \texttt{DATO}.
+
+\medskip
+\noindent El cálculo correcto es el de 2.1: módulo $27$, con \texttt{T} $= 20$ y \texttt{O} $= 15$,
+\texttt{DATO} se cifra como \texttt{OJVM}, y $K^{-1}$ lo devuelve a \texttt{DATO} (punto 2.2).
 \end{correccion}
 
 % ---------------------------------------------------------------
@@ -53,9 +120,10 @@ conversaciones completas se encuentran en el Anexo (Sección~\ref{sec:anexo}).
 Después de la corrección, Gemini respondió: ``Anillo activo (Herramienta Hill 2x2!D5):
 Muestra $\Zn{27}$ (A--Z $+$ Ñ) cuando el módulo es 27 y $\Zn{26}$ (A--Z) cuando es 26''.
 El encabezado de la calculadora dice: ``Criptografía matricial en $\Zn{26}$ (A--Z) y
-$\Zn{27}$ (A--Z $+$ Ñ) con validación algebraica en vivo''. Con $m = 26$, la celda D5 muestra
-``Anillo activo: $\Zn{26}$ (A--Z)''. Pero la fórmula que convierte cada letra en número
-(celdas B22:G23 y B31:G32) es la misma para los dos módulos:
+$\Zn{27}$ (A--Z $+$ Ñ) con validación algebraica en vivo''. Con $m = 26$, la celda D5, junto
+al rótulo ``Anillo activo:'' de C5, muestra ``$\Zn{26}$ (A--Z)''. La fórmula que escribió
+para convertir cada letra en número es la misma para los dos módulos (celdas B22:G23 y
+B31:G32; se muestra la parte central de la de B22):
 
 \smallskip
 \texttt{INDEX('Alfabeto y Referencia'!\$A\$2:\$A\$28,
@@ -79,21 +147,22 @@ las letras con la tabla de $27$ símbolos. Hasta la \texttt{N} los valores coinc
 la \texttt{O} a la \texttt{Z} cada letra queda corrida en uno ($15$ a $26$ en lugar de $14$
 a $25$). Eso tiene tres consecuencias:
 \begin{itemize}[nosep]
-  \item \texttt{Z} vale $26 \equiv 0$, como la \texttt{A}: el texto \texttt{ZORRO} se
-    descifra como \texttt{AORROX}, y la planilla avisa ``NO COINCIDE'';
+  \item \texttt{Z} vale $26 \equiv 0$, como la \texttt{A}: con una clave invertible en
+    $\Zn{26}$, como la $K'$ de más abajo, el texto \texttt{ZORRO} se descifra como
+    \texttt{AORROX}, y la planilla avisa ``NO COINCIDE'';
   \item el resto $14$ se muestra como \texttt{Ñ}, una letra que no existe en el alfabeto
     \texttt{A}--\texttt{Z};
   \item la \texttt{Z} nunca aparece en el criptograma, porque ningún resto módulo $26$
     vale $26$.
 \end{itemize}
 El modo $\Zn{26}$, entonces, no es un cifrado de Hill sobre el alfabeto de $26$ letras.
-Con la clave del Caso A no se nota, porque esa clave no es invertible y el descifrado queda
-bloqueado. Con una clave válida en $\Zn{26}$, como $K' =
+Con la clave del Caso A la planilla no da ningún aviso, porque esa clave no es invertible y
+el descifrado queda bloqueado: el error sólo aparece al rehacer el cifrado a mano. Con una clave válida en $\Zn{26}$, como $K' =
 \begin{psmallmatrix}3&3\\2&5\end{psmallmatrix}$ ($\det K' = 9$, $\mcd(9, 26) = 1$), la
 planilla cifra \texttt{SEGURIDAD} como \texttt{QGDNAXJGDV} y dice ``COINCIDE (100\%)'', pero
 el cifrado correcto con $\texttt{A} = 0, \dots, \texttt{Z} = 25$ es \texttt{OEAIXWJGAR}. La
-autoverificación no detecta el error porque cifra y descifra con la misma tabla
-equivocada. El texto \texttt{HOLA} se cifra como \texttt{ÑLHV}, un criptograma con una
+autoverificación no detecta el error (salvo que el texto tenga una \texttt{Z}, como
+\texttt{ZORRO}) porque cifra y descifra con la misma tabla equivocada. El texto \texttt{HOLA} se cifra como \texttt{ÑLHV}, un criptograma con una
 \texttt{Ñ} en el modo ``A--Z'' (Figura~\ref{fig:hallazgo-26}). El análisis que la propia IA
 hizo del Caso A tampoco lo advierte: sólo dice que se bloquea el descifrado.
 
@@ -105,15 +174,17 @@ hizo del Caso A tampoco lo advierte: sólo dice que se bloquea el descifrado.
 Al rehacer a mano el Caso A con $m = 26$, el vector del primer bloque no coincidía: la
 planilla mostraba $\texttt{SE} = (19, 4)$, y en el alfabeto de $26$ letras
 $\texttt{S} = 18$. Al leer la fórmula de las celdas B22:G23 se vio que el rango de la tabla
-es fijo (filas 2 a 28), y no depende de B5. Después se rehízo \texttt{SEGURIDAD} con el
-alfabeto correcto, que da \texttt{USSUXFPJJX} en lugar de \texttt{YUTXCIOJLB}.
+es fijo (filas 2 a 28), y no depende de B5. Después se rehízo el cifrado de
+\texttt{SEGURIDAD} con la clave $K$ del Caso A y el alfabeto correcto, que da
+\texttt{USSUXFPJJX} en lugar de \texttt{YUTXCIOJLB}.
 
 La conversación muestra cuándo apareció el error. Antes del primer prompt, la tabla tenía
 $\texttt{A} = 0, \dots, \texttt{Z} = 25$ y \texttt{\_} $= 26$, así que en $\Zn{26}$ las
-letras tenían sus valores correctos. Para poner la \texttt{Ñ} en el $14$, Gemini corrió de
-la \texttt{O} a la \texttt{Z} a los valores $15$ a $26$ en la única tabla de la planilla,
-que usan los dos módulos. Cuando se le pidió corregir todas las hojas relacionadas, no
-separó los alfabetos: el pedido arregló $\Zn{27}$ y rompió $\Zn{26}$.
+letras tenían sus valores correctos. Para poner la \texttt{Ñ} en el $14$, Gemini corrió las
+letras de la \texttt{O} a la \texttt{Z} a los valores $15$ a $26$ en la única tabla de la
+planilla, que usan los dos módulos. Cuando se le pidió corregir todas las hojas
+relacionadas, no separó los alfabetos: la corrección arregló $\Zn{27}$, pero $\Zn{26}$ siguió
+con la tabla corrida desde el primer prompt.
 
 \begin{correccion}
 El cifrado de Hill trabaja sobre $\Zn{m}$, y la tabla de letras tiene que ser una biyección
@@ -128,8 +199,8 @@ conversión tiene que depender del módulo. Por ejemplo, para la posición de la
 "ABCDEFGHIJKLMNOPQRSTUVWXYZ")) - 1}
 \smallskip
 
-\noindent y, para volver de número a letra, \texttt{MID} sobre la misma cadena en la posición
-$c + 1$. Con esa corrección, en $\Zn{26}$ se usa $\texttt{A} = 0, \dots, \texttt{Z} = 25$,
+\noindent y, para volver de número a letra, se toma con \texttt{MID} el carácter de la misma
+cadena en la posición $c + 1$, donde $c$ es el resto. Con esa corrección, en $\Zn{26}$ se usa $\texttt{A} = 0, \dots, \texttt{Z} = 25$,
 \texttt{SEGURIDAD} con la clave $K'$ da \texttt{OEAIXWJGAR} y la \texttt{Ñ} no puede
 aparecer.
 \end{correccion}
@@ -186,7 +257,7 @@ $S (3, 26)^{\mathsf T} = (252, 168)^{\mathsf T} \equiv (9, 6)^{\mathsf T}$, que 
 \texttt{JG}. Aun así, la tabla presenta \texttt{RQQRUCPJNF} como ``Validado en vivo'', y la
 hoja \emph{Informe de Prompts} declara una tasa de éxito del $100\%$, sin errores ni
 pendientes. Esa hoja, además, no registra los dos prompts de la corrección del alfabeto:
-lista tres pedidos ``previos a la sesión'' y el que pidió el informe
+lista tres pedidos con fecha ``Previo a la sesión'' y el que pidió el informe
 (Figura~\ref{fig:hallazgo3-prompts}).
 
 \captura{hallazgo3-prompts.png}{fig:hallazgo3-prompts}
@@ -213,7 +284,8 @@ $m = 26$), y las filas de los Casos A y B (E76, G76 y E78) quedaron con los valo
 Con el alfabeto de la consigna (\texttt{Ñ} $= 14$), el Caso A da
 $\texttt{SEGURIDADX} \to \texttt{VSRUYFOJJX} \to \texttt{SEGURIDADX}$, y en el Caso B los
 bloques que colisionan son $\texttt{AA} = (0, 0)$ y $\texttt{DY} = (3, 25)$, como se
-calculó en los puntos 3.1 y 3.2. El error muestra que el alfabeto es parte de la clave:
+calculó en los puntos 3.1 y 3.2. El error muestra que el cifrado depende tanto de la tabla
+de letras como de la clave:
 mover la \texttt{Ñ} cambia el valor de todas las letras de la \texttt{O} en adelante, y con
 eso cambia el criptograma, el mismo efecto que se estudia en el experimento 2.3. Por eso, en
 este trabajo, cada valor que da la IA se recalcula con la calculadora o a mano, aunque la
@@ -223,13 +295,81 @@ Hay otras afirmaciones de la planilla que no tienen respaldo. La hoja \emph{Audi
 Matemática} (Figura~\ref{fig:hallazgo3-auditoria}) define el Caso D de otra manera que la consigna (como ``Identidad y relleno
 (Padding)'' y no como aritmética decimal), plantea los Casos B y C en general, sin las
 matrices de la consigna, y marca los tres como ``Soportado'' o ``Activo en Herramienta''
-sin haberlos ejecutado. Llama, además, ``idempotencia matricial'' a $K K^{-1} = I$. Una
-matriz es idempotente cuando $A^2 = A$, y la hoja \emph{Informe} dice haber corregido ese
-término, que sigue en la otra hoja.
+sin haberlos ejecutado. Llama, además, ``idempotencia matricial'' a
+$K K^{-1} \equiv I \pmodulo{m}$. Una matriz es idempotente cuando $A^2 = A$; la hoja
+\emph{Informe} dice haber corregido ese término, pero sigue en la hoja \emph{Auditoría
+Matemática}.
 \end{correccion}
 
 \captura{hallazgo3-auditoria.png}{fig:hallazgo3-auditoria}
   {Hoja \emph{Auditoría Matemática}, sección~1: el Caso D aparece como ``Identidad y relleno
-   (Padding)'', los Casos B y C como ``Soportado'' y el criterio del Caso D como
-   ``Idempotencia matricial''.}
+   (Padding)'', los Casos B y C como ``Soportado'' y el comportamiento esperado del Caso D
+   como ``Idempotencia matricial e igualdad exacta''.}
   {Hoja \emph{Auditoría Matemática}, sección~1.}
+
+% ---------------------------------------------------------------
+\subsection{Hallazgo 4: ocho ``claves'' en el punto 4.1, sin exigir que sean invertibles}
+\label{hallazgo:ocho-claves}
+
+\noindent
+\begin{tabularx}{\textwidth}{@{}>{\bfseries}l X@{}}
+  Modelo y fecha       & Claude Opus 5.5 (Claude Code), 17/12/2026 \\
+  Punto de la consigna & 4.1 (diagnóstico de singularidad) \\
+  Conversación         & Anexo, conversación N.\textsuperscript{o}~3 \\
+  Prompt utilizado     & ``\textquestiondown Podes arrancar con el modulo 4? Explicame el punto
+                         4.1 de manera simplificada?'' y, para pasarlo al informe, ``Dale y
+                         agrega la pregunta y la respuesta al historial de logs tambien'' \\
+\end{tabularx}
+
+\begin{respuestaIA}{Claude}
+\textbf{Explicación del punto (17/12, 16:11).} Empieza así: ``Con \texttt{AUTHLOGIN} esa
+matriz no tiene inversa módulo 26, y por eso hay \textbf{8 claves distintas} que cifran
+\texttt{AUTHLOGIN} exactamente igual''. Más abajo, en la misma respuesta: ``Lo comprobé por
+computadora: son exactamente 8, y 4 de ellas son invertibles. Aunque el analista descarte las
+que no sirven como clave, le quedan 4 claves válidas''. Termina con una frase para la defensa:
+``quedan 8 claves compatibles con lo observado''.
+
+\smallskip
+\noindent\textbf{Texto que escribió en el informe (17/12, 16:24).} ``Con esos nueve
+caracteres el analista no puede distinguir la clave real de las otras siete'' y ``de ahí
+salen las $2^3 = 8$ claves posibles''. Sobre el control que hizo: ``Comprobé todas las cuentas
+por computadora: los 8 candidatos dan el mismo cifrado''.
+\end{respuestaIA}
+
+\paragraph{Error detectado.}
+Es una omisión de hipótesis. Una clave del cifrado de Hill tiene que ser invertible módulo
+$26$, porque si no el receptor no puede descifrar (Teorema~\ref{teo:invertibilidad}). Las
+ocho matrices $K + E$ cumplen $(K + E)\, P \equiv C$, y eso las hace soluciones de la
+ecuación, no claves. El modelo hizo la cuenta, vio que sólo cuatro son invertibles y aun así
+escribió en el informe que hay ocho claves y que la real no se distingue ``de las otras
+siete''. Su control tampoco lo detectó: comprobó que las ocho cifran igual, pero no que
+fueran invertibles.
+
+\paragraph{Cómo lo detectamos.}
+En la revisión del informe del 18/12 (conversación N.\textsuperscript{o}~5 del Anexo, hecha
+con subagentes de Claude), se recorrieron todas las soluciones de $K P \equiv C$ módulo $26$ y
+se calculó el determinante de cada una: cuatro dan $25$ y cuatro dan $12$. Al volver a la
+conversación N.\textsuperscript{o}~3 se vio que el modelo ya tenía ese dato en su
+explicación, pero no lo pasó al informe.
+
+\begin{correccion}
+Por el Teorema~\ref{teo:invertibilidad}, una matriz sirve como clave módulo $26$ sólo si su
+determinante es coprimo con $26$, así que hay que calcular el determinante de las ocho
+soluciones. El determinante es lineal en cada fila. Si se desarrolla $\det(K + E)$ fila por
+fila, los términos con dos o más filas iguales a $m = (13, 13, 0)$ se anulan, porque tienen
+dos filas iguales, y queda
+\[
+  \det(K + E) = \det(K) + \sum_{i \,:\, \text{la fila } i \text{ de } E \text{ es } m} D_i ,
+\]
+donde $D_i$ es el determinante de $K$ con la fila $i$ reemplazada por $m$. Con la clave del
+punto 4.2, $\det(K) = 441 \equiv 25$, y $D_1 = 975$, $D_2 = -3549$ y $D_3 = 2301$ son los tres
+$\equiv 13 \pmodulo{26}$. Si $E$ tiene $k$ filas iguales a $m$,
+\[
+  \det(K + E) \equiv 25 + 13k \pmodulo{26}.
+\]
+Con $k = 0$ o $k = 2$ queda $25$ (o $51 \equiv 25$), coprimo con $26$. Con $k = 1$ o $k = 3$
+queda $38 \equiv 12$ (o $64 \equiv 12$), y $\mcd(12, 26) = 2$. De las ocho soluciones, sólo
+cuatro son claves. La conclusión del 4.1 se mantiene, porque con nueve caracteres la clave
+sigue sin quedar única, pero la ambigüedad es entre cuatro claves y no entre ocho. El punto
+4.1 del informe quedó corregido así.
+\end{correccion}

@@ -7,20 +7,24 @@
 % ===============================================================
 \label{sec:anexo}
 
-Se incluye la exportación íntegra de todas las conversaciones mantenidas con modelos de IA
-durante la preparación del trabajo (prompts iniciales, repreguntas y correcciones).
+La Tabla~\ref{tab:conversaciones-ia} enlaza todas las conversaciones mantenidas con modelos
+de IA sobre los temas del trabajo y la redacción del informe (prompts iniciales, repreguntas
+y correcciones).
 
 Las conversaciones con Claude se registran automáticamente (fecha, hora, modelo, prompt y
 respuesta) en la carpeta \texttt{historial-ia} del repositorio del trabajo:
 \url{https://github.com/AleFalcone27/Trabajo-Practico-Integrador-Criptografia-Algebraica/tree/main/historial-ia}.
-En esa misma carpeta están, completas y sin cambios, las conversaciones con otros modelos
-que se exportaron como texto.
+Del registro de Claude se quitaron sólo los intercambios operativos que no tratan la
+consigna (subir cambios a GitHub, diseño de la carátula, preparación de capturas, entre
+otros); el detalle está en el \texttt{README} de esa carpeta. En la misma carpeta están,
+completas y sin cambios, las conversaciones con otros modelos que se exportaron como texto.
 
 \begin{table}[h]
   \centering
   \caption{Registro de conversaciones con modelos de IA.}
   \label{tab:conversaciones-ia}
-  \small
+  \footnotesize
+  \setlength{\tabcolsep}{4pt}
   \renewcommand{\arraystretch}{1.3}
   \begin{tabularx}{\textwidth}{@{}c l l >{\raggedright\arraybackslash}X l@{}}
     \toprule
@@ -28,24 +32,36 @@ que se exportaron como texto.
     \textbf{Archivo o enlace} \\
     \midrule
     1 & Claude Opus 5.5 & 13/12/2026 & Módulo 1, punto 1.1: conceptos previos (inverso
-      modular, Bézout, determinante, matriz inversa por Gauss-Jordan, adjunta) y enunciado
-      del teorema &
+      modular, Bézout, determinante, matriz inversa por Gauss-Jordan, adjunta), enunciado
+      y demostración del teorema (vínculo entre Bézout y $K \adj(K) \equiv \det(K)\, I$) &
       \href{https://github.com/AleFalcone27/Trabajo-Practico-Integrador-Criptografia-Algebraica/blob/main/historial-ia/2026-12-13_claude_d35f94f2.md}{\texttt{2026-12-13\_claude\_d35f94f2.md}} \\
     2 & Codex (OpenAI) & \pendiente[fecha] & Módulo 2 (conversación de Sofia Castro): cifrado
       de \texttt{DATO} (2.1), $K^{-1}$ y descifrado (2.2) y primer intento del experimento
       sin \texttt{Ñ} (2.3) &
       \href{https://github.com/AleFalcone27/Trabajo-Practico-Integrador-Criptografia-Algebraica/blob/main/historial-ia/2026-12-17_codex_modulo2.md}{\texttt{2026-12-17\_codex\_modulo2.md}} \\
-    3 & Claude Opus 5.5 & 17 y 18/12/2026 & Módulo 2: redacción de los puntos 2.1 a 2.3 en el
+    3 & Claude Opus 5.5 & 17--18/12/2026 & Módulo 2: redacción de los puntos 2.1 a 2.3 en el
       informe a partir de la conversación 2. Módulo 4: explicación y desarrollo del
       diagnóstico de singularidad (4.1) y del ataque por ventana deslizante (4.2).
       Módulo 3: auditoría de la planilla de la conversación 4 (casos A a D) y hallazgos 2
-      y 3 de la bitácora &
+      y 3 de la bitácora. Módulo 1: espacio de claves (1.2) &
       \href{https://github.com/AleFalcone27/Trabajo-Practico-Integrador-Criptografia-Algebraica/blob/main/historial-ia/2026-12-17_claude_b8c845f7.md}{\texttt{2026-12-17\_claude\_b8c845f7.md}} \\
     4 & Gemini & 17/12/2026 & Módulo 3 (conversación de Sofia Castro, Gemini en Google Sheets): corrección del alfabeto de
       la planilla de Hill $2\times 2$ (\texttt{Ñ} $= 14$), ajuste de las hojas relacionadas y
       hoja \emph{Informe de Prompts}. La exportación empieza con la planilla ya armada: los
       pedidos con que se armó no están &
       \href{https://github.com/AleFalcone27/Trabajo-Practico-Integrador-Criptografia-Algebraica/blob/main/historial-ia/2026-12-17_gemini_modulo3.md}{\texttt{2026-12-17\_gemini\_modulo3.md}} \\
+    5 & Claude Opus 5.5 & 18/12/2026 & Revisión de todo el informe con cuatro subagentes, en busca
+      de errores de cálculo y de redacción, y corrección de los que se encontraron (Hallazgo~4
+      de la bitácora). Los pedidos y
+      los informes de los subagentes, con la tabla de descubrimientos, están en un archivo aparte &
+      \begin{tabular}[t]{@{}l@{}}
+        \href{https://github.com/AleFalcone27/Trabajo-Practico-Integrador-Criptografia-Algebraica/blob/main/historial-ia/2026-12-18_claude_6a1ff3fd.md}{\texttt{2026-12-18\_claude\_6a1ff3fd.md}} \\
+        \href{https://github.com/AleFalcone27/Trabajo-Practico-Integrador-Criptografia-Algebraica/blob/main/historial-ia/2026-12-18_claude_subagentes.md}{\texttt{2026-12-18\_claude\_subagentes.md}}
+      \end{tabular} \\
+    6 & Claude Opus 5.5 & 18/12/2026 & Módulo 2, punto 2.3: experimento de contraste en una
+      conversación nueva, con el texto de la consigna 2.1 sin la tabla de letras ni la clave
+      (Hallazgo~1 de la bitácora) &
+      \href{https://github.com/AleFalcone27/Trabajo-Practico-Integrador-Criptografia-Algebraica/blob/main/historial-ia/2026-12-18_claude_8e2fbb1e.md}{\texttt{2026-12-18\_claude\_8e2fbb1e.md}} \\
     \bottomrule
   \end{tabularx}
 \end{table}
