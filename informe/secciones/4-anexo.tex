@@ -1,15 +1,17 @@
 % ===============================================================
 % ANEXO DE TRAZABILIDAD DE IA
-% 1. Exportar cada conversación a PDF y guardarla en informe/anexo-ia/
-%    con el nombre NN_AAAA-MM-DD_modelo_tema.pdf
-% 2. Agregar una fila a la tabla.
-% 3. Agregar una línea \includepdf al final (ver ejemplo).
+% Las conversaciones completas se incluyen al final como PDF. Los PDF de
+% informe/anexo-ia/ salen de historial-ia/ con:
+%   python3 herramientas/anexo_pdf.py
+% Para agregar una conversación: sumarla a la lista de ese script, agregar
+% una fila a la tabla y una línea \conversacion al final de este archivo.
 % ===============================================================
 \label{sec:anexo}
 
 La Tabla~\ref{tab:conversaciones-ia} enlaza las conversaciones mantenidas con modelos de
 IA sobre los temas del trabajo y la redacción del informe (prompts iniciales, repreguntas y
-correcciones), salvo una, que se indica más abajo.
+correcciones), salvo una, que se indica más abajo. Cada conversación está además completa
+al final de esta sección, en «Conversaciones completas».
 
 Las conversaciones con Claude se registran automáticamente (fecha, hora, modelo, prompt y
 respuesta) en la carpeta \texttt{historial-ia} del repositorio del trabajo:
@@ -75,5 +77,27 @@ experimento se repitió en la conversación N.\textsuperscript{o}~6.
   \end{tabularx}
 \end{table}
 
-% --- Conversaciones exportadas (una línea por archivo) -----------
-% \includepdf[pages=-, scale=0.9, frame]{anexo-ia/01_2026-12-13_chatgpt_modulo2.pdf}
+% --- Conversaciones completas (una línea por archivo de anexo-ia/) --
+\newcommand{\conversacion}[2]{%
+  \includepdf[pages=-, scale=0.86, frame, pagecommand={\thispagestyle{fancy}},
+    addtotoc={1, subsubsection, 3, {#2}, conv:#1}]{anexo-ia/#1.pdf}}
+
+\clearpage
+\subsection{Conversaciones completas}\label{sec:conversaciones}
+
+Las páginas siguientes reproducen completos los registros de la carpeta
+\texttt{historial-ia}, en el orden de la Tabla~\ref{tab:conversaciones-ia}. Son los mismos
+archivos que enlaza la tabla, impresos a PDF con \texttt{herramientas/anexo\_pdf.py}, sin
+cambios de contenido. Los registros de Claude tienen fecha, hora y modelo de cada
+intercambio; las conversaciones con Codex y Gemini son las exportaciones en texto de esas plataformas.
+
+\conversacion{01_2026-12-13_claude_modulo1}{Conversación 1: Claude, Módulo 1 (13/12/2026)}
+\conversacion{02_2026-12-17_codex_modulo2}{Conversación 2: Codex, Módulo 2}
+\conversacion{03_2026-12-17_claude_modulos2-3-4}{Conversación 3: Claude, Módulos 2, 3 y 4 (17--18/12/2026)}
+\conversacion{04_2026-12-17_gemini_modulo3}{Conversación 4: Gemini, Módulo 3 (17/12/2026)}
+\conversacion{05a_2026-12-18_claude_revision}{Conversación 5: Claude, revisión del informe (18/12/2026)}
+\conversacion{05b_2026-12-18_claude_revision-subagentes}{Conversación 5: subagentes de la revisión}
+\conversacion{06_2026-12-18_claude_experimento-2-3}{Conversación 6: Claude, experimento 2.3 (18/12/2026)}
+\conversacion{07a_2026-12-18_claude_segunda-revision}{Conversación 7: Claude, segunda revisión (18/12/2026)}
+\conversacion{07b_2026-12-18_claude_segunda-revision-subagentes}{Conversación 7: subagentes de la segunda revisión}
+
